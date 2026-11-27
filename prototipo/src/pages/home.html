@@ -1,0 +1,423 @@
+<nav class="ascenso" aria-label="Recorrido de la página">
+  <a href="#hero" style="--c:var(--s1)" data-sec="hero"><span>Inicio</span><i></i></a>
+  <a href="#bienvenida" style="--c:var(--s2)" data-sec="bienvenida"><span>Bienvenida</span><i></i></a>
+  <a href="#que" style="--c:var(--s2)" data-sec="que"><span>Qué es</span><i></i></a>
+  <a href="#transforma" style="--c:var(--s3)" data-sec="transforma"><span>Miedo → amor</span><i></i></a>
+  <a href="#adn" style="--c:var(--s4)" data-sec="adn"><span>El método</span><i></i></a>
+  <a href="#camino" style="--c:var(--s5)" data-sec="camino"><span>El camino</span><i></i></a>
+  <a href="#voces" style="--c:var(--s6)" data-sec="voces"><span>Historias</span><i></i></a>
+  <a href="#fundadora" style="--c:var(--s7)" data-sec="fundadora"><span>Fundadora</span><i></i></a>
+  <a href="#regalo" style="--c:var(--s8)" data-sec="regalo"><span>Regalo</span><i></i></a>
+</nav>
+
+<main id="main">
+
+<!-- 01 · HERO ────────────────────────────────────────────────────────────────
+     Las letras IRB son ventanas a Ximena (escena 2.5D con profundidad); alrededor,
+     la misma escena desenfocada ilumina el fondo. Texto y CTA visibles desde el
+     primer segundo. Al bajar, el scroll atraviesa la "I" y llega su video de bienvenida. -->
+<section class="hero" id="hero" data-sec="hero" aria-label="IRB® Indigo Ray Balancing">
+  <div class="hero__stage">
+    <canvas id="heroCv" aria-hidden="true"></canvas>
+    <div class="hero__ui" id="heroUi">
+      <div class="hero__top">
+        <span class="eyebrow">IRB® · Escuela de evolución de la conciencia</span>
+        <p class="hero__decode" aria-hidden="true"><b>I</b>ndigo · <b>R</b>ay · <b>B</b>alancing<br>Fundada por Ximena Duque Valencia</p>
+      </div>
+      <div></div>
+      <div class="hero__bottom">
+        <h1 class="hero__h1"><span class="up">Transforma el miedo</span>en <span class="spec-text">amor.</span></h1>
+        <div>
+          <p class="hero__sub">Talleres, formación y retiros para activar el poder que habita en ti y transformar tu vida personal, espiritual y financiera.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--solid magnetic" href="#descubre"><span class="btn-inner">¿Nuevo? Empieza aquí <span class="arr">↗</span></span></a>
+            <a class="btn btn--ghost magnetic" href="#bienvenida"><span class="btn-inner">▶ Mensaje de Ximena</span></a>
+          </div>
+        </div>
+        <div class="hero__proof">
+          <span><b>200 mil+</b> personas</span><span><b>18</b> países</span><span><b>20</b> años</span><span><b>TEDx</b> · #1 Best Seller</span>
+          <button class="pause" id="heroPause" aria-pressed="false" aria-label="Pausar movimiento de fondo"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect x="1" width="3" height="10"/><rect x="6" width="3" height="10"/></svg><span>Pausar</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="hero__watch" id="heroWatch">
+      <span class="mono">Ximena Duque Valencia · Quién soy</span>
+      <button class="btn btn--solid magnetic" data-vturb="ximena"><span class="btn-inner"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg> Ver el video completo con sonido</span></button>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 01b · BIENVENIDA ─ el video de Ximena crece con el scroll hasta pantalla completa -->
+<section class="welcome" id="bienvenida" data-sec="bienvenida" aria-label="Video de bienvenida de Ximena">
+  <div class="welcome__stage">
+    <div class="welcome__head" id="welcomeHead">
+      <span class="eyebrow">Bienvenida</span>
+      <h2 class="h-display">Conoce IRB®<br><span class="h-serif">en palabras de Ximena.</span></h2>
+    </div>
+    <div class="welcome__frame" id="welcomeFrame">
+      <div class="welcome__player" id="welcomePlayer">
+        <img src="media/bienvenida-poster.webp" alt="Ximena Duque Valencia" class="welcome__poster">
+        <button class="welcome__play magnetic" id="welcomePlay" aria-label="Reproducir el video: quién es Ximena Duque Valencia">
+          <span class="welcome__ring"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
+        </button>
+        <div class="welcome__meta"><span class="mono">Video · Quién es Ximena</span><span>Ximena Duque Valencia</span></div>
+      </div>
+      <i class="welcome__corner tl"></i><i class="welcome__corner tr"></i><i class="welcome__corner bl"></i><i class="welcome__corner br"></i>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · QUÉ ES ─ tres tarjetas de alto contraste e interactivas + cuatro cifras-puerta -->
+<section class="que" id="que" data-sec="que" aria-label="Qué es IRB®">
+  <div class="que__grid">
+    <div>
+      <span class="eyebrow">Qué es IRB®</span>
+      <h2 class="h-display split">Una escuela.<br><span class="h-serif">No un curso.</span></h2>
+    </div>
+    <p class="que__purpose reveal">Nuestro propósito: reunir personas de todo el mundo para sembrar la semilla que eleve el nivel de conciencia y geste una nueva humanidad, activando el recuerdo de su <em class="spec-text">divinidad</em> desde la información que habita en su ADN.</p>
+  </div>
+
+  <div class="bento" id="bento">
+    <article class="bcard bcard--cream spot">
+      <div class="bcard__top"><span class="bcard__k">01 · Qué es</span><span class="bcard__pill">Metodología registrada</span></div>
+      <svg class="prism" viewBox="0 0 320 150" aria-hidden="true">
+        <defs><linearGradient id="beamIn" x1="0" x2="1"><stop offset="0" stop-color="#16122f" stop-opacity="0"/><stop offset="1" stop-color="#16122f"/></linearGradient></defs>
+        <line class="prism__in" x1="0" y1="96" x2="128" y2="76" stroke="url(#beamIn)" stroke-width="3"/>
+        <path class="prism__tri" d="M128 22 L176 118 L80 118 Z" fill="none" stroke="#16122f" stroke-width="2.4" stroke-linejoin="round"/>
+        <g class="prism__out"></g>
+      </svg>
+      <h3>Una escuela de evolución de la conciencia</h3>
+      <p>Indigo Ray Balancing® reúne talleres, formación, retiros y comunidad en un mismo camino. La luz entra como una sola y se abre en todos los colores: así trabaja IRB® cada área de tu vida.</p>
+      <ul class="bcard__facts"><li><b>20</b> años</li><li><b>18</b> países</li><li><b>200 mil+</b> personas</li></ul>
+      <a class="bcard__more" href="que-es-irb.html">Conoce IRB® a fondo →</a>
+    </article>
+    <article class="bcard bcard--warm spot">
+      <div class="bcard__top"><span class="bcard__k">02 · Para quién</span><span class="bcard__pill" id="idCount">Marca lo que sientes</span></div>
+      <h3>¿Te reconoces en alguna?</h3>
+      <div class="ident" id="ident">
+        <button aria-pressed="false">Repito patrones que no elegí</button>
+        <button aria-pressed="false">El miedo decide por mí</button>
+        <button aria-pressed="false">Siento que hay algo más</button>
+        <button aria-pressed="false">Busco mi propósito</button>
+        <button aria-pressed="false">Quiero prosperar sin culpa</button>
+        <button aria-pressed="false">Quiero acompañar a otros</button>
+      </div>
+      <p class="ident__msg" id="identMsg">IRB® es para quien siente que hay algo más y decide recordarlo.</p>
+    </article>
+    <article class="bcard bcard--lav spot">
+      <div class="bcard__top"><span class="bcard__k">03 · Cómo empiezas</span><span class="bcard__pill">3 pasos</span></div>
+      <h3>Tu camino empieza gratis</h3>
+      <ol class="steps3">
+        <li><a href="#regalo"><b>1</b><span>Recibe la meditación gratuita</span><i>↗</i></a></li>
+        <li><a href="#descubre"><b>2</b><span>Haz el diagnóstico de 4 preguntas</span><i>↗</i></a></li>
+        <li><a href="#camino"><b>3</b><span>Elige tu puerta de entrada</span><i>↗</i></a></li>
+      </ol>
+      <a class="btn btn--ink magnetic" href="#regalo"><span class="btn-inner">Recibir meditación gratis <span class="arr">↗</span></span></a>
+    </article>
+  </div>
+
+  <div class="tiles" id="tiles">
+    <a class="tile spot" href="#adn" style="--c:#E2574E;--c2:#FF4A3D">
+      <canvas class="tile__viz" data-viz="capas" aria-hidden="true"></canvas>
+      <b class="tile__n"><span data-count="13">13</span></b><span class="tile__l">Capas del ADN</span>
+      <p>El mapa del método: cuatro grupos y una capa que lo une todo.</p><span class="tile__go">Explorar el método →</span>
+    </a>
+    <a class="tile spot" href="#camino" style="--c:#FFD141;--c2:#8BD336">
+      <canvas class="tile__viz" data-viz="puertas" aria-hidden="true"></canvas>
+      <b class="tile__n"><span data-count="8">8</span></b><span class="tile__l">Puertas de entrada</span>
+      <p>Una por cada color del logo, de la meditación gratuita a la certificación.</p><span class="tile__go">Ver las puertas →</span>
+    </a>
+    <a class="tile spot" href="#pilares" style="--c:#3D8BFF;--c2:#7A6CF0">
+      <canvas class="tile__viz" data-viz="dimensiones" aria-hidden="true"></canvas>
+      <b class="tile__n"><span data-count="3">3</span></b><span class="tile__l">Dimensiones</span>
+      <p>Personal, espiritual y financiera: un mismo rayo equilibra tu vida.</p><span class="tile__go">Ver las dimensiones →</span>
+    </a>
+    <a class="tile spot" href="#mundo" style="--c:#F196CE;--c2:#A35BD9">
+      <canvas class="tile__viz" data-viz="mundo" aria-hidden="true"></canvas>
+      <b class="tile__n"><span data-count="18">18</span><small>países</small></b><span class="tile__l">Una comunidad</span>
+      <p>Estudiantes, maestros certificados y Pioneros del Cambio.</p><span class="tile__go">Ver el mapa →</span>
+    </a>
+  </div>
+</section>
+
+<!-- 03 · MANIFIESTO ─ el impacto se enciende palabra a palabra -->
+<section class="manifesto" id="manifiesto" aria-label="Impacto">
+  <div class="manifesto__pin">
+    <span class="eyebrow" style="margin-bottom:5vh">20 años · De Bogotá al mundo</span>
+    <p class="manifesto__text" id="manifestoText">Lo que comenzó como una búsqueda personal se convirtió en un camino que ha impactado a [200 mil] personas, acompañado a [20 mil] estudiantes y reunido a [90 mil] personas en eventos en vivo, en [18 países].</p>
+  </div>
+</section>
+
+<!-- 04 · MIEDO → AMOR ─ ahora automático: el scroll transforma cada palabra y la temperatura del sitio -->
+<section class="shift" id="transforma" data-sec="transforma" aria-label="Del miedo al amor">
+  <div class="shift__stage">
+    <div class="shift__head">
+      <h2 class="h-display split">Del miedo<br><span class="h-serif">al amor</span></h2>
+      <p>IRB® no te pide que seas otra persona: te acompaña a recordar quién eres. Sigue bajando y mira lo que cambia cuando cambia la conciencia.</p>
+    </div>
+    <div class="shift__words" id="shiftWords">
+      <div class="shift__row"><span class="from">Miedo</span><i class="mid"></i><span class="to"><span>Amor</span></span></div>
+      <div class="shift__row"><span class="from">Escasez</span><i class="mid"></i><span class="to"><span>Prosperidad</span></span></div>
+      <div class="shift__row"><span class="from">Separación</span><i class="mid"></i><span class="to"><span>Unidad</span></span></div>
+      <div class="shift__row"><span class="from">Duda</span><i class="mid"></i><span class="to"><span>Propósito</span></span></div>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <span>Miedo</span><div class="meter__bar"><i id="meterFill"></i><b id="meterDot"></b></div><span>Amor</span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · ADN ─ el método, capa por capa (Three.js) -->
+<section class="adn" id="adn" data-sec="adn" aria-label="El método: 13 capas del ADN">
+  <div class="adn__stage">
+    <canvas id="adnCv" aria-hidden="true"></canvas>
+    <div class="adn__ui">
+      <div class="adn__copy">
+        <span class="eyebrow">El método · 13 capas</span>
+        <h2 class="h-display">No en tu mente:<br><span class="h-serif spec-text">en tu ADN.</span></h2>
+        <div class="layer" id="layerCard" aria-live="polite">
+          <div class="layer__num" id="layerNum">01</div>
+          <div class="layer__body">
+            <span class="layer__group" id="layerGroup">Grupo 01 · Capas 1–3</span>
+            <h3 class="layer__title" id="layerTitle">El árbol de la vida</h3>
+            <p class="layer__desc" id="layerDesc"></p>
+          </div>
+        </div>
+        <div class="rail13" id="rail13" role="tablist" aria-label="Capas"></div>
+      </div>
+    </div>
+    <div class="adn__hint" aria-hidden="true">Arrastra la hélice · baja para recorrer las 13 capas</div>
+  </div>
+</section>
+
+<!-- 06 · TRES DIMENSIONES ─ símbolo y texto unidos en una sola pieza; sin recorrido horizontal largo -->
+<section class="pillars" id="pilares" aria-label="Tres dimensiones">
+  <div class="pillars__head">
+    <span class="eyebrow">Qué transforma IRB®</span>
+    <h2 class="h-display split">Un rayo.<br><span class="h-serif">Tres dimensiones.</span></h2>
+    <p class="lead">El mismo trabajo interior equilibra todas las áreas de tu vida. No hay que elegir entre crecer espiritualmente y vivir con abundancia.</p>
+  </div>
+  <div class="pillars__grid">
+    <article class="pillar spot" style="--c:#A35BD9;--c2:#F196CE">
+      <div class="pillar__art"><canvas data-art="heart"></canvas><span class="pillar__n">01 · Personal</span></div>
+      <h3 class="h-display">Sana<em>tu historia</em></h3>
+      <p>Transforma los miedos heredados y los patrones que repites en una relación nueva contigo y con los tuyos.</p>
+      <ul><li>Comprende de dónde vienen tus patrones</li><li>Libera emociones que ya no te pertenecen</li><li>Vínculos más conscientes y amorosos</li></ul>
+    </article>
+    <article class="pillar spot" style="--c:#3D8BFF;--c2:#7A6CF0">
+      <div class="pillar__art"><canvas data-art="spiral"></canvas><span class="pillar__n">02 · Espiritual</span></div>
+      <h3 class="h-display">Recuerda<em>quién eres</em></h3>
+      <p>Activa tu poder divino. Una espiritualidad que integra: sin rechazar ningún credo, ninguna raza, ningún origen.</p>
+      <ul><li>Meditaciones y música para elevar tu frecuencia</li><li>Conexión con tu propósito</li><li>Una comunidad que te sostiene</li></ul>
+    </article>
+    <article class="pillar spot" style="--c:#FFD141;--c2:#8BD336">
+      <div class="pillar__art"><canvas data-art="bloom"></canvas><span class="pillar__n">03 · Financiera</span></div>
+      <h3 class="h-display">Prospera<em>con propósito</em></h3>
+      <p>El dinero no es el obstáculo que impide crecer espiritualmente: es el vehículo que facilita la vida y armoniza cada faceta del ser humano.</p>
+      <ul><li>Sana tu relación con el dinero</li><li>Abundancia sin culpa</li><li>Una vida próspera y con sentido</li></ul>
+    </article>
+  </div>
+</section>
+
+<!-- 07 · EL CAMINO ─ 8 puertas; un río de partículas sube por la línea y enciende cada puerta -->
+<section class="path" id="camino" data-sec="camino" aria-label="El camino IRB®">
+  <div class="path__head">
+    <div>
+      <span class="eyebrow">El camino IRB®</span>
+      <h2 class="h-display split">Ocho puertas,<br><span class="h-serif">un solo ascenso.</span></h2>
+    </div>
+    <p class="lead">Cada puerta lleva uno de los ocho colores del logo IRB®, de la I a la B. Entras por la que hoy te corresponde y avanzas a tu ritmo: el camino no se alcanza, se construye.</p>
+  </div>
+  <div class="path__body">
+    <canvas class="path__river" id="river" aria-hidden="true"></canvas>
+    <ol class="path__list" id="pathList"></ol>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__inner" id="marquee">
+    <span>Abrazos <i></i> <em>risas</em> <i></i> Lágrimas <i></i> <em>despertares</em> <i></i> Comunidad <i></i> <em>presencia</em> <i></i> Tribu <i></i></span>
+    <span>Abrazos <i></i> <em>risas</em> <i></i> Lágrimas <i></i> <em>despertares</em> <i></i> Comunidad <i></i> <em>presencia</em> <i></i> Tribu <i></i></span>
+  </div>
+</div>
+
+<!-- 08 · VOCES ─ testimonios reales, uno a la vez y con sonido -->
+<section class="gallery gallery--home" aria-label="La comunidad en presencia">
+  <div class="mosaic__head"><span class="eyebrow">En presencia</span><h2 class="h-display split">Esto también<br><span class="h-serif">es IRB®.</span></h2>
+    <p class="lead">Retiros, círculos de fuego y viajes con la comunidad. Lo que empieza online se vive, tarde o temprano, en el cuerpo.</p></div>
+  <div class="mosaic">
+    <figure class="ph "><img src="media/drive/tor-arco.webp" alt="Una estudiante de IRB® con los brazos abiertos bajo el arco de la torre de Glastonbury" loading="lazy" decoding="async" style="object-position:50% 62%"><figcaption><b>Viaje</b>Glastonbury Tor, Inglaterra</figcaption></figure>
+    <figure class="ph "><img src="media/drive/retiro-fuego.webp" alt="Círculo de fuego al anochecer en un retiro IRB®" loading="lazy" decoding="async"><figcaption><b>Retiro</b>Círculo de fuego</figcaption></figure>
+    <figure class="ph "><img src="media/drive/tor-ritual.webp" alt="Estudiantes de IRB® con los brazos en alto dentro de la torre" loading="lazy" decoding="async"><figcaption><b>Viaje</b>Ceremonia en la torre</figcaption></figure>
+    <figure class="ph "><img src="media/drive/retiro-laberinto.webp" alt="Personas caminando un laberinto durante un retiro IRB®" loading="lazy" decoding="async"><figcaption><b>Retiro</b>El laberinto</figcaption></figure>
+    <figure class="ph "><img src="media/drive/retiro-escritura.webp" alt="Dos estudiantes escriben en sus cuadernos durante un retiro" loading="lazy" decoding="async"><figcaption><b>Retiro</b>Lo que se escribe, se integra</figcaption></figure>
+  </div>
+  <a class="link-line gallery__more" href="escuela.html#retiro">Próximos retiros y viajes →</a>
+</section>
+
+<section class="voces" id="voces" data-sec="voces" aria-label="Historias reales">
+  <div class="voces__head">
+    <h2 class="h-display split">Gente real.<br><span class="h-serif">Emociones reales.</span></h2>
+    <p>Sin actores ni imágenes creadas con IA. Personas de la comunidad IRB® contando, con su voz, lo que vivieron.</p>
+  </div>
+  <div class="reels" id="reels">
+    <button class="reel" aria-label="Escuchar la historia de Ángela Dueñas">
+      <video src="media/testimonio-angela.mp4" playsinline preload="none"></video><img src="media/poster-angela.webp" alt="" loading="lazy">
+      <span class="reel__edge"></span>
+      <span class="reel__info"><span><span class="reel__name">Ángela Dueñas</span><span class="reel__place" style="display:block">Colombia</span></span>
+        <span class="reel__play" aria-hidden="true"><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span>
+      <span class="reel__prog"><i></i></span>
+    </button>
+    <button class="reel" aria-label="Escuchar la historia de Erika Martínez">
+      <video src="media/testimonio-erika.mp4" playsinline preload="none"></video><img src="media/poster-erika.webp" alt="" loading="lazy">
+      <span class="reel__edge"></span>
+      <span class="reel__info"><span><span class="reel__name">Erika Martínez</span><span class="reel__place" style="display:block">Colombia</span></span>
+        <span class="reel__play" aria-hidden="true"><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span>
+      <span class="reel__prog"><i></i></span>
+    </button>
+    <button class="reel" aria-label="Escuchar la historia de Yiratzel Sen Polanco">
+      <video src="media/testimonio-yiratzel.mp4" playsinline preload="none"></video><img src="media/poster-yiratzel.webp" alt="" loading="lazy">
+      <span class="reel__edge"></span>
+      <span class="reel__info"><span><span class="reel__name">Yiratzel Sen Polanco</span><span class="reel__place" style="display:block">Estados Unidos</span></span>
+        <span class="reel__play" aria-hidden="true"><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span>
+      <span class="reel__prog"><i></i></span>
+    </button>
+  </div>
+  <p class="swipe-hint">Desliza para ver más historias →</p>
+</section>
+
+
+<!-- 08b · TIENDA DESTACADA ─ productos del mes y una muestra del catálogo -->
+<section class="hshop" id="productos" aria-label="Productos para tu evolución">
+  <div class="hshop__head">
+    <div><span class="eyebrow">Productos para tu evolución</span>
+      <h2 class="h-display split">Lleva IRB®<br><span class="h-serif">a tu día a día.</span></h2></div>
+    <div><p class="lead">Talleres, meditaciones, música y conferencias de Ximena: más de 40 recursos para practicar a tu ritmo, desde casa.</p>
+      <a class="btn btn--solid magnetic" href="tienda.html"><span class="btn-inner">Entrar a la tienda <span class="arr">↗</span></span></a></div>
+  </div>
+  <div class="shelf" id="homeShelf" data-lenis-prevent-touch></div>
+</section>
+
+<!-- 09 · EN EL MUNDO ─ América Latina al frente, rayos que salen de Colombia -->
+<section class="impact" id="mundo" aria-label="IRB® en el mundo">
+  <div class="impact__grid">
+    <div>
+      <span class="eyebrow">IRB® en el mundo</span>
+      <h2 class="h-display split">De Colombia<br><span class="h-serif">al mundo.</span></h2>
+      <p class="lead">Desde Bogotá, la luz de IRB® ya llegó a 18 países. Cada taller, cada viaje y cada encuentro deja una huella.</p>
+      <div class="places" id="places"></div>
+    </div>
+    <div class="globe" id="globe">
+      <div class="globe__halo"></div><div class="globe__fallback" id="globeFallback"></div>
+      <canvas id="globeCanvas" width="1000" height="1000" aria-label="Globo interactivo centrado en Colombia"></canvas>
+    </div>
+  </div>
+  <div class="bigstats">
+    <div class="bstat spot" style="--c:#7A6CF0;--c2:#3D8BFF"><b><span data-count="200">0</span><small>mil+</small></b><span>Personas impactadas</span></div>
+    <div class="bstat spot" style="--c:#E2574E;--c2:#FFD141"><b><span data-count="20">0</span><small>mil+</small></b><span>Estudiantes acompañados</span></div>
+    <div class="bstat spot" style="--c:#8BD336;--c2:#3D8BFF"><b><span data-count="90">0</span><small>mil+</small></b><span>Personas en eventos en vivo</span></div>
+    <div class="bstat spot" style="--c:#F196CE;--c2:#A35BD9"><b><span data-count="18">0</span><small>países</small></b><span>Con estudiantes IRB®</span></div>
+  </div>
+</section>
+
+<!-- 10 · DESCUBRE ─ diagnóstico editorial en papel beige -->
+<section class="quiz" id="descubre" aria-label="Tu punto de partida">
+  <div class="paper" id="quizBox">
+    <aside class="paper__side">
+      <span class="paper__k">Diagnóstico IRB®</span>
+      <h2 class="paper__title">Encuentra tu<br><em>puerta de entrada.</em></h2>
+      <p class="paper__lead">Cuatro preguntas, menos de un minuto. Según tus respuestas te recomendamos por cuál de las ocho puertas empezar tu camino.</p>
+      <ol class="paper__steps" id="paperSteps"><li>Lo que te trae</li><li>Tu relación con IRB®</li><li>Tu tiempo</li><li>Cómo lo quieres vivir</li></ol>
+      <p class="paper__note">Tus respuestas no se envían a ninguna parte hasta que decides recibir tu regalo.</p>
+    </aside>
+    <div class="paper__main">
+      <div class="paper__bar"><span id="quizStep">Pregunta 1 de 4</span><i><b id="quizBar"></b></i></div>
+      <div id="quizStage" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · FUNDADORA ─ origen y legado -->
+<section class="founder" id="fundadora" data-sec="fundadora" aria-label="La fundadora">
+  <div class="founder__grid">
+    <figure class="founder__media" id="founderMedia">
+      <canvas class="founder__fog" id="founderFog" aria-hidden="true"></canvas>
+      <img src="media/ximena-founder.webp" alt="Ximena Duque Valencia, fundadora de IRB®, mirando hacia la derecha" loading="lazy" class="founder__cut">
+      <figcaption class="founder__badge">Fundadora · TEDx Speaker</figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow">La fundadora</span>
+      <h2 class="h-display split">Una pregunta<br><span class="h-serif">lo cambió todo.</span></h2>
+      <div class="letter">
+        <p>Un fuerte accidente me llevó a preguntarme si estaba en este mundo para algo más que nacer, crecer, reproducirme y morir. La respuesta fue sí.</p>
+        <p>De esa pregunta nació una escuela, y de un sueño que escribí al despertar, mi esencia de vida: transformar el miedo en amor.</p>
+      </div>
+      <blockquote class="founder__quote">«Siempre hay que ser coherente entre lo que piensas, dices y haces desde el amor, para poder manifestar lo que quieres.»</blockquote>
+      <div class="sign">
+        <!-- Reemplazar por el SVG de la firma original diseñada por Astrid (trazo ascendente) -->
+        <svg viewBox="0 0 520 170" aria-label="Firma de Ximena"><defs><clipPath id="signClip"><rect id="signRect" x="0" y="0" width="0" height="170"/></clipPath></defs>
+          <g clip-path="url(#signClip)" transform="rotate(-7 260 85)"><text x="10" y="120">Ximena</text></g></svg>
+        <span class="sign__who">Ximena Duque Valencia<br>Canalizadora de Indigo Ray Balancing®</span>
+      </div>
+      <div class="founder__facts"><span class="chip">Metodología registrada</span><span class="chip">Conferencista TEDx</span><span class="chip">Autora #1 Best Seller</span></div>
+      <div class="founder__film">
+        <button class="btn btn--solid magnetic" data-vturb="ximena"><span class="btn-inner">▶ Ver quién es Ximena</span></button>
+        <a class="btn btn--ghost magnetic" href="ximena.html"><span class="btn-inner">Su historia completa <span class="arr">↗</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="press" aria-label="Medios">
+  <div class="press__label"><span class="eyebrow">Una voz que trasciende fronteras</span></div>
+  <div class="press__mask"><div class="press__row" id="pressRow"></div></div>
+</section>
+
+<!-- 12 · LIBRO -->
+<section class="book" id="libro" aria-label="Libro">
+  <div class="book__grid">
+    <div class="book__stage"><div class="book__card" id="bookCard"><img src="media/libro.webp" alt="Libro IRB® Transforma el miedo en amor, de Ximena Duque Valencia, Koradi Editorial" loading="lazy"><div class="book__glare"></div></div></div>
+    <div>
+      <span class="eyebrow">#1 Best Seller</span>
+      <h2 class="h-display split">Transforma<br><span class="h-serif">el miedo en amor</span></h2>
+      <blockquote>La información “puente” para pasar de la vieja energía a esta nueva etapa.</blockquote>
+      <p>El libro que reúne la esencia de IRB®: el fin de lo viejo y el comienzo de una conciencia nueva. Koradi Editorial.</p>
+      <div class="hero__ctas" style="margin-top:26px"><a class="btn btn--solid magnetic" href="tienda.html#libro"><span class="btn-inner">Conseguir el libro <span class="arr">↗</span></span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · RESPIRA + REGALO -->
+<section class="gift" id="regalo" data-sec="regalo" aria-label="Meditación gratuita">
+  <span class="eyebrow">Siente IRB® en 42 segundos</span>
+  <h2 class="h-display split">Antes de todo,<br><span class="h-serif">respira.</span></h2>
+  <p class="gift__lead">Toca el círculo y respira con él tres veces: inhala 4, sostén 4, exhala 6. Con el sonido activo, también lo escuchas. Después recibe tu meditación.</p>
+  <div class="breath" id="breath" role="button" tabindex="0" aria-label="Iniciar respiración guiada">
+    <div class="breath__orb" id="orb"></div>
+    <div class="breath__ring"><svg viewBox="0 0 100 100"><circle id="breathArc" cx="50" cy="50" r="49.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+    <div class="breath__txt" id="breathTxt">Toca para empezar<span class="breath__sub" id="breathSub">3 respiraciones · 42 s</span></div>
+  </div>
+  <form class="gift__form" id="giftForm" novalidate>
+    <input class="field" type="text" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="given-name" required>
+    <input class="field" type="email" name="email" placeholder="Tu correo" aria-label="Tu correo" autocomplete="email" inputmode="email" required>
+    <button class="btn btn--solid magnetic" type="submit"><span class="btn-inner">Quiero mi meditación <span class="arr">↗</span></span></button>
+    <label class="chk"><input type="checkbox" required> Acepto la política de tratamiento de datos de IRB®</label>
+  </form>
+  <p class="form__msg" id="giftMsg" role="status"></p>
+</section>
+
+<!-- 14 · CIERRE ─ "amor" lleno de galaxia: espejo del hero -->
+<section class="amor" id="amor" aria-label="Cierre">
+  <div class="amor__stage">
+    <canvas id="amorCv" aria-hidden="true"></canvas>
+    <div class="amor__top"><span class="eyebrow">Tú eres el camino</span><h2 style="margin-top:20px">El miedo te hace olvidar quién eres.<span>El amor te lo recuerda.</span></h2></div>
+    <div></div>
+    <div class="amor__ctas">
+      <a class="btn btn--solid magnetic" href="#descubre"><span class="btn-inner">Comienza tu camino <span class="arr">↗</span></span></a>
+      <a class="btn btn--ghost magnetic" href="https://wa.me/573104283751"><span class="btn-inner">Habla con nosotros · WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+</main>

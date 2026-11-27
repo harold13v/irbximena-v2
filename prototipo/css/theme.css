@@ -1,0 +1,95 @@
+/* ==========================================================================
+   IRB® · TEMAS — Noche (por defecto) y Día.
+   Noche: el índigo original, intacto.
+   Día: "amanecer en papel" — papel cálido, tinta índigo profunda y los 8
+   colores del logo oscurecidos lo justo para leerse (WCAG AA sobre crema).
+   La luz deja de sumarse (brillo) y pasa a teñir (acuarela).
+   ========================================================================== */
+:root {
+  --bg-rgb: 5,4,26; --fg-rgb: 243,239,230; --card-rgb: 13,11,46;
+  --card: #0d0b2e; --card-2: #1a1640;
+  --shadow: 0 30px 80px -40px rgba(0,0,0,.7);
+  color-scheme: dark;
+}
+* { --ct: var(--c); }
+
+/* ---------- DÍA ---------- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-rgb: 243,239,230; --fg-rgb: 20,16,46; --card-rgb: 251,248,241;
+  --night: #F3EFE6; --night-2: #E9DFCC; --card: #FBF8F1; --card-2: #E9DFCC;
+  --cream: #14102E; --mute: #4F4962; --dim: rgba(20,16,46,.5); --line: rgba(20,16,46,.13);
+  --lav: #4B3BD1; --indigo: #3d2ee6;
+  /* espectro para texto y trazos sobre papel (mismos tonos, más tinta) */
+  --s1: #4B3BD1; --s2: #B8352C; --s3: #C8281D; --s4: #8A6400; --s5: #3E7A12; --s6: #0A5BC4; --s7: #6E2E9E; --s8: #A33C78;
+  --paper: #FFFDF8; --paper-2: #F7F0E3; --ink: #14102E;
+  --shadow: 0 30px 70px -40px rgba(60,40,10,.35);
+}
+html[data-theme="light"] * { --ct: color-mix(in oklab, var(--c) 58%, #14102E); }
+html[data-theme="light"] body, html[data-theme="light"] { background: var(--night); }
+html[data-theme="light"] ::selection { background: #FFD141; color: #14102E; }
+
+/* grano: en el día, fibra de papel */
+html[data-theme="light"] .grain { opacity: .09; mix-blend-mode: multiply; filter: invert(1); }
+
+/* lienzos de luz → tinta: invierten luminosidad y conservan el tono (glow índigo → tinta índigo) */
+html[data-theme="light"] :is(#adnCv, #mandala, #orbits, #pulseCv, #waveCv, #constel, #sheroCv, #river, .tile__viz, [data-art]) { filter: invert(1) hue-rotate(180deg) saturate(1.25); }
+html[data-theme="light"] :is(#founderFog, #xFog) { mix-blend-mode: multiply; opacity: .55; }
+
+/* botones */
+html[data-theme="light"] .btn--ghost { border-color: rgba(20,16,46,.28); }
+html[data-theme="light"] .btn--solid:hover { color: #14102E; }
+html[data-theme="light"] .menu { background: rgba(243,239,230,.98); }
+
+/* tarjetas y superficies: papel blanco con sombra cálida en lugar de vidrio oscuro */
+html[data-theme="light"] :is(.pcard, .sesc, .tm, .cert, .gmb, .sem__box, .mods__panel, .vs__card--dim, .fw, .line, .xrole, .lcard, .mcard__f, .cats button, .gm__med, .qv__panel, .bcard, .tile, .door, .bstat, .stat) { box-shadow: var(--shadow); }
+html[data-theme="light"] .nav.is-solid { background: rgba(243,239,230,.9); box-shadow: 0 1px 0 var(--line); }
+
+/* escenas que son "noche" por naturaleza se quedan nocturnas, como objetos dentro del papel */
+html[data-theme="light"] :is(.retreat__card, .box__stage, .mcard2, .welcome__frame, .reel, .qv__art, .pcard__art) { --bg-rgb: 5,4,26; --fg-rgb: 243,239,230; --cream: #f3efe6; --mute: rgba(243,239,230,.7); --night: #05041a; color: #f3efe6; }
+html[data-theme="light"] .retreat__card { background: radial-gradient(120% 90% at 50% 120%, #3a0f1a, #0b0928 60%); }
+html[data-theme="light"] .retreat__card .btn--solid { background: #f3efe6; color: #05041a; }
+html[data-theme="light"] .retreat__card .btn--ghost { color: #f3efe6; border-color: rgba(243,239,230,.35); }
+
+/* ---------- botón de tema: sol / luna que se transforman ---------- */
+.themebtn { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; transition: border-color .3s, background .5s; }
+.themebtn:hover { border-color: var(--cream); }
+.themebtn svg { width: 22px; height: 22px; overflow: visible; }
+.themebtn .orb { fill: var(--cream); transition: r .8s var(--ease), fill .5s; }
+.themebtn .bite { fill: var(--night); transition: cx .8s var(--ease), cy .8s var(--ease), fill .5s; }
+.themebtn .rays line { stroke: var(--cream); stroke-width: 1.6; stroke-linecap: round; transform-origin: 12px 12px; transition: transform .8s var(--ease), opacity .5s; }
+html[data-theme="light"] .themebtn { background: #FFD141; border-color: #FFD141; }
+html[data-theme="light"] .themebtn .orb { fill: #14102E; }
+html:not([data-theme="light"]) .themebtn .rays line { transform: scale(.4) rotate(-45deg); opacity: 0; }
+html[data-theme="light"] .themebtn .bite { cx: 30px; cy: -6px; }
+html[data-theme="light"] .themebtn .rays line { stroke: #14102E; }
+
+/* anillo espectral que acompaña la revelación circular */
+.theme-ring { position: fixed; z-index: 2147483000; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px #FFD141, 0 0 40px 8px rgba(255,209,65,.55), 0 0 120px 30px rgba(241,150,206,.35); }
+html[data-theme="light"] .theme-ring { box-shadow: 0 0 0 2px #7A6CF0, 0 0 40px 8px rgba(122,108,240,.5), 0 0 120px 30px rgba(61,46,230,.35); }
+
+/* View Transitions: la página nueva se revela en un círculo que nace del botón */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-switching * { transition: none !important; }
+
+/* ---------- superficies de la home en Día ---------- */
+html[data-theme="light"] .tile { background: linear-gradient(165deg, color-mix(in srgb, var(--c) 24%, #FFFDF8), #FBF8F1 70%); }
+html[data-theme="light"] .bstat { background: linear-gradient(165deg, color-mix(in srgb, var(--c) 24%, #FFFDF8), #FBF8F1 70%); }
+html[data-theme="light"] .tile__n, html[data-theme="light"] .bstat b { background-image: linear-gradient(180deg, #14102E 15%, var(--ct) 75%, var(--ct)); }
+html[data-theme="light"] .door { background: linear-gradient(110deg, color-mix(in srgb, var(--c) 20%, #FFFDF8), #FBF8F1 55%); }
+html[data-theme="light"] .layer { background: linear-gradient(160deg, color-mix(in srgb, var(--lc, #E2574E) 18%, #FFFDF8), rgba(251,248,241,.92) 60%); }
+html[data-theme="light"] .pillar { background: linear-gradient(170deg, color-mix(in srgb, var(--c) 20%, #FFFDF8), #FBF8F1 65%); }
+html[data-theme="light"] :is(.dock, .sound-toast) { background: rgba(251,248,241,.94); box-shadow: var(--shadow); }
+html[data-theme="light"] .nav__logo img, html[data-theme="light"] .footer__brand img { filter: brightness(0) invert(7%) sepia(40%) saturate(3000%) hue-rotate(235deg); }
+html[data-theme="light"] .spot::after { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255,209,65,.18), transparent 45%); }
+html[data-theme="light"] .layer__num { background-image: linear-gradient(180deg, #14102E 10%, var(--lc, #E2574E)); }
+
+/* el planeta se queda nocturno: una esfera de noche flotando en el papel */
+html[data-theme="light"] .globe canvas { position: relative; z-index: 1; }
+html[data-theme="light"] .globe::before { content: ""; position: absolute; inset: 8.5%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #1b1560, #05041a 70%); box-shadow: 0 40px 100px -30px rgba(33,20,95,.6); }
+html[data-theme="light"] .globe__label { background: rgba(5,4,26,.82); color: #f3efe6; border-color: rgba(243,239,230,.15); }
+/* bloques "crema" del modo noche → en Día pasan a papel blanco con tinta, o a tinta con papel */
+html[data-theme="light"] :is(.gm__inv, .vs__card--lit) { background: #FFFDF8; color: #14102E; box-shadow: var(--shadow), 0 0 0 1px rgba(20,16,46,.08); }
+html[data-theme="light"] .gm__inv .btn--ink { background: #14102E; color: #F3EFE6; }
+html[data-theme="light"] .sesc__star--emp { background: #14102E; color: #F3EFE6; }
+html[data-theme="light"] .sem__cta { color: #14102E; }

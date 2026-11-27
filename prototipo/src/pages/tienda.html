@@ -1,0 +1,180 @@
+<!-- TIENDA IRB® v7 ─ estructura según la investigación de referentes (reports/Referentes marketing infoproductos.md):
+     modelo Dispenza (catálogo sobrio, precio visible, colecciones por intención, escalera) + herramientas de
+     Mindvalley/Forleo usadas con honestidad (selector de intención, "para quién es", garantía clara) + Colombia
+     (PSE/Nequi visibles antes del clic, una persona por WhatsApp). Sin urgencia inventada ni promesas de salud.
+     1 buscador guiado por intención · 2 ruta sugerida (bundle) · 3 escalera de profundidad
+     4 destacados reales del mes · 5 catálogo (precio, formato, área y duración en cada tarjeta, compra directa)
+     6 historias reales cerca de la decisión · 7 libro · 8 preguntas frecuentes · 9 cierre -->
+<section class="shero" id="inicio-tienda">
+  <canvas class="shero__cv" id="sheroCv" aria-hidden="true"></canvas>
+  <div class="shero__in">
+    <span class="eyebrow">Productos para tu evolución</span>
+    <h1 class="shero__t h-display split">¿Qué quieres<br><span class="h-serif">transformar hoy?</span></h1>
+    <p class="shero__lead">Elige lo que estás viviendo y te armamos un camino corto: algo para entender, algo para practicar cada día y algo que te acompañe. Todo online, a tu ritmo, con el precio a la vista.</p>
+    <div class="startpaths" role="group" aria-label="¿Cómo llegas a IRB®?">
+      <a class="startpath spot" href="#primera-vez" style="--c:#8BD336"><span class="mono">Es mi primera vez</span><b>Empieza con lo esencial</b><em>Gratis · luego desde USD 8</em></a>
+      <a class="startpath spot" href="#profundidad" style="--c:#7A6CF0"><span class="mono">Ya practico IRB®</span><b>Elige tu profundidad</b><em>Talleres, música y la Escuela</em></a>
+    </div>
+    <p class="intents__label mono">O elige una intención</p>
+    <div class="intents" id="intents" role="group" aria-label="Elige una intención"></div>
+  </div>
+  <ul class="trust" aria-label="Cómo compras">
+    <li><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Acceso inmediato</b>Recibes tu acceso por correo al pagar</span></li>
+    <li><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Pago seguro con Hotmart</b>PSE, Nequi, Efecty y tarjetas en Colombia</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Garantía de reembolso</b>La de Hotmart, desde 7 días</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12Z"/></svg><span><b>Te responde una persona</b>Soporte por WhatsApp, desde cualquier país</span></li>
+  </ul>
+</section>
+
+<!-- Ruta sugerida: aparece al elegir una intención -->
+<section class="ruta" id="ruta" aria-live="polite" hidden>
+  <div class="ruta__in spot">
+    <div class="ruta__copy"><span class="eyebrow" id="rutaEy">Tu ruta sugerida</span><h2 class="ruta__t" id="rutaT"></h2><p id="rutaD">Empieza por el primer paso hoy. Cuando lo termines, el siguiente ya te estará esperando.</p></div>
+    <ol class="ruta__steps" id="rutaSteps"></ol>
+    <div class="ruta__foot"><span class="mono">Ruta completa</span><b id="rutaTotal"></b>
+      <a class="btn btn--solid magnetic" id="rutaFirst" target="_blank" rel="noopener"><span class="btn-inner">Empezar por el paso 1 <span class="arr">↗</span></span></a>
+      <button class="btn btn--ghost magnetic" id="rutaAdd"><span class="btn-inner">Guardar la ruta</span></button></div>
+  </div>
+</section>
+
+<!-- Primera vez: un comienzo honesto y barato (escalera de Dispenza: gratis → práctica corta → profundizar) -->
+<section class="first" id="primera-vez">
+  <div class="first__head"><span class="eyebrow">Si es tu primera vez</span>
+    <h2 class="h-display split">Empieza<br><span class="h-serif">por lo pequeño.</span></h2>
+    <p class="lead">No necesitas comprar un programa para saber si IRB® resuena contigo. Este es el orden que recomendamos a quien llega por primera vez: primero lo pruebas gratis, luego lo practicas unos minutos al día y, si lo sientes, profundizas.</p></div>
+  <ol class="first__steps" data-stagger>
+    <li data-view="g-adn" style="--c:#8BD336" tabindex="0"><span class="mono">Paso 1 · hoy</span><b>Activa el poder oculto de tu ADN</b><p>La meditación de preparación de IRB®. Llega a tu correo y vuelves a ella cuando quieras.</p><em>Gratis</em></li>
+    <li data-view="m-cotidiana" style="--c:#7A6CF0" tabindex="0"><span class="mono">Paso 2 · esta semana</span><b>Meditación para la Vida Cotidiana</b><p>Unos minutos al día para calmar una mente ocupada. El hábito antes que la teoría.</p><em>USD 8 · pago único</em></li>
+    <li data-view="t-meditacion" style="--c:#E2574E" tabindex="0"><span class="mono">Paso 3 · cuando lo sientas</span><b>Taller de Meditación</b><p>Comprende qué pasa cuando meditas y por qué la práctica cambia tu manera de vivir.</p><em>USD 197 · pago único</em></li>
+  </ol>
+  <p class="first__note">Puedes parar en cualquier paso. Ningún producto se renueva solo ni te inscribe en nada más.</p>
+</section>
+
+<!-- Destacado: pieza oficial del diseñador -->
+<section class="evsec" id="cumpleanos">
+  <article class="event">
+    <figure class="ph "><img src="media/drive/banner-cumple.webp" alt="El cumpleaños como portal de transformación" loading="lazy" decoding="async" style="object-position:0 50%"></figure>
+    <div class="event__body">
+      <span class="eyebrow">Para tu próximo cumpleaños</span>
+      <h3>Tu cumpleaños, <em>un portal.</em></h3>
+      <p>La Meditación de Cumpleaños se practica durante los 52 días siguientes a tu fecha. Si prefieres vivirlo acompañada, existe también la Sesión de Cumpleaños, que además se puede regalar.</p>
+      <ul class="event__meta"><li><span>Meditación</span>USD 26 · pago único</li><li><span>Sesión</span>2 horas · online</li></ul>
+      <div class="hero__ctas"><button class="btn btn--solid magnetic" data-view="m-cumple"><span class="btn-inner">Ver la meditación</span></button><a class="btn btn--ghost magnetic" href="sesiones.html#sesiones-lista"><span class="btn-inner">Ver la sesión</span></a></div>
+    </div>
+  </article>
+</section>
+
+<!-- Escalera: cada nivel lleva al siguiente -->
+<section class="ladder" id="profundidad">
+  <div class="ladder__head"><span class="eyebrow">Elige tu profundidad</span><h2 class="h-display split">Del primer paso<br><span class="h-serif">a la Escuela.</span></h2></div>
+  <ol class="ladder__steps" id="ladder"></ol>
+</section>
+
+<!-- Del mes -->
+<section class="mes" id="del-mes">
+  <div class="mes__head"><span class="eyebrow">Destacados del mes</span><h2 class="h-display split">Elegidos<br><span class="h-serif">para este mes.</span></h2></div>
+  <div class="mes__grid" id="mesGrid"></div>
+</section>
+
+<!-- Catálogo -->
+<section class="catalog" id="catalogo">
+  <div class="catalog__head"><span class="eyebrow">Catálogo completo</span><h2 class="h-display split">Todo lo que<br><span class="h-serif">puedes llevarte hoy.</span></h2></div>
+  <div class="cats" id="cats" role="tablist" aria-label="Formato"></div>
+  <div class="toolbar">
+    <label class="search"><span class="sr">Buscar</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Busca: miedo, riqueza, pineal, amor…" autocomplete="off"><kbd>/</kbd></label>
+    <div class="toolbar__r">
+      <span class="mono toolbar__n" id="count" aria-live="polite"></span>
+      <label class="sort"><span class="sr">Ordenar</span><select id="sort"><option value="rel">Destacados primero</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select></label>
+      <div class="region" role="group" aria-label="Dónde pagas"><button data-region="co">Pago en Colombia</button><button data-region="intl">Otro país</button></div>
+    </div>
+  </div>
+  <div class="active" id="active"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><b>No encontramos nada con esa búsqueda.</b><p>Prueba otra palabra o <button class="link-line" id="reset">ve todo el catálogo</button>.</p></div>
+</section>
+
+<!-- Puente a la Escuela: cuando una herramienta suelta ya no alcanza -->
+<section class="bridge" id="escuela-puente">
+  <div class="bridge__card has-photo">
+    <figure class="ph "><img src="media/drive/retiro-circulo.webp" alt="Círculo de estudiantes sentados sobre esteras de colores durante un encuentro IRB®" loading="lazy" decoding="async"></figure>
+    <div><span class="eyebrow">¿Quieres ir más profundo?</span>
+      <h2 class="h-display split">Del producto<br><span class="h-serif">al proceso.</span></h2></div>
+    <div class="bridge__body">
+      <p>Los talleres y las meditaciones trabajan un tema a la vez. El <b>Seminario de Iniciación</b> trabaja las 13 áreas de tu vida durante 8 semanas, con tutores, encuentros en vivo y una comunidad que camina contigo.</p>
+      <ul class="bridge__facts"><li><b>8</b> semanas</li><li><b>8</b> encuentros en vivo</li><li><b>100%</b> online</li></ul>
+      <div class="hero__ctas"><a class="btn btn--solid magnetic" href="escuela.html#seminario"><span class="btn-inner">Conocer el Seminario <span class="arr">→</span></span></a><a class="btn btn--ghost magnetic" href="sesiones.html"><span class="btn-inner">Prefiero una sesión 1 a 1</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Historias reales, junto a la decisión -->
+<section class="voces voces--shop" id="historias">
+  <div class="voces__head">
+    <h2 class="h-display split">Antes de decidir,<br><span class="h-serif">escúchalas.</span></h2>
+    <p>Personas de la comunidad IRB® contando, con su voz, lo que vivieron. Son experiencias personales: cada proceso es distinto.</p>
+  </div>
+  <!--REELS-->
+</section>
+
+<!-- Libro -->
+<section class="sbook" id="libro">
+  <div class="sbook__grid">
+    <div class="sbook__stage" id="bookStage"><div class="sbook__card" id="bookCard"><img src="media/libro.webp" alt="Portada del libro IRB®: Transforma el miedo en Amor" loading="lazy"><i class="sbook__glare"></i></div></div>
+    <div class="sbook__copy">
+      <span class="eyebrow">El libro · #1 Best Seller</span>
+      <h2 class="h-display split">Transforma el miedo<br><span class="h-serif">en Amor.</span></h2>
+      <p class="lead">La guía sobre el fin de lo viejo y la información "puente" hacia una nueva etapa. De este libro nace todo IRB®: las meditaciones, los talleres y la escuela. Traducido al inglés.</p>
+      <ul class="sbook__facts"><li>De aquí nació el método</li><li>Disponible en español e inglés</li><li>Ideal como primer paso o como regalo</li></ul>
+      <div class="hero__ctas"><a class="btn btn--solid magnetic" id="bookBuy" href="#" target="_blank" rel="noopener"><span class="btn-inner">Conseguir el libro <span class="arr">↗</span></span></a><button class="btn btn--ghost magnetic" data-add="l-irb"><span class="btn-inner">+ Guardar</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Preguntas frecuentes -->
+<section class="faq" id="preguntas">
+  <div class="faq__head"><span class="eyebrow">Preguntas frecuentes</span><h2 class="h-display split">Antes de<br><span class="h-serif">comprar.</span></h2>
+    <p class="lead">¿Otra duda? Escríbenos y te responde una persona del equipo.</p>
+    <a class="btn btn--ghost magnetic" href="https://api.whatsapp.com/send?phone=573208832967&text=Hola,%20tengo%20una%20pregunta%20sobre%20un%20producto%20de%20la%20tienda" target="_blank" rel="noopener"><span class="btn-inner">Soporte por WhatsApp ↗</span></a></div>
+  <div class="faq__list">
+    <details><summary>¿Cómo recibo lo que compro?</summary><p>Pagas en la página segura de Hotmart (o en la del producto) y recibes por correo el acceso a la plataforma. Los talleres, meditaciones, álbumes y conferencias son digitales: puedes empezar el mismo día.</p></details>
+    <details><summary>¿Qué medios de pago aceptan?</summary><p>En Colombia: PSE, Nequi, Efecty y tarjetas. Desde otros países, Hotmart te muestra los medios disponibles y el precio en tu moneda. Elige "Pago en Colombia" u "Otro país" arriba para ir al enlace correcto.</p></details>
+    <details><summary>¿Y si no es para mí?</summary><p>Las compras en Hotmart tienen garantía de reembolso (el plazo depende de cada producto y nunca es menor a 7 días). La solicitas tú mismo desde Hotmart.</p></details>
+    <details><summary>¿Por dónde empiezo si nunca he hecho nada de IRB®?</summary><p>Con la meditación gratuita "Activa el poder oculto de tu ADN" o eligiendo arriba lo que quieres transformar. Si prefieres hablarlo, escríbenos.</p></details>
+    <details><summary>¿Puedo comprar varios productos juntos?</summary><p>Cada producto se paga en su propio enlace. Usa "Guardar" para armar tu selección: queda guardada en este navegador para que la pagues cuando quieras.</p></details>
+    <details><summary>¿Quién me vende y a quién le escribo si algo falla?</summary><p>IRB® es una marca de AKXUM SAS, empresa colombiana con sede en Bogotá (Calle 106 B # 23-17). El pago lo procesa Hotmart y el soporte lo da una persona del equipo por WhatsApp: +57 320 883 2967.</p></details>
+    <details><summary>¿Hay suscripciones o cobros recurrentes?</summary><p>No. Todo lo de la tienda es pago único: pagas una vez y el producto es tuyo. Nada se renueva solo.</p></details>
+    <details><summary>¿Esto reemplaza un tratamiento médico o psicológico?</summary><p>No. Los productos IRB® son herramientas de desarrollo personal y espiritual. No sustituyen el diagnóstico ni el tratamiento de un profesional de la salud.</p></details>
+  </div>
+</section>
+
+<!-- Cierre -->
+<section class="closer">
+  <div class="closer__card spot">
+    <span class="eyebrow">¿Aún no sabes por dónde empezar?</span>
+    <h2 class="h-display split">Empieza gratis.<br><span class="h-serif">Hoy.</span></h2>
+    <p>Una meditación para tu primer contacto con la frecuencia IRB®. Sin costo.</p>
+    <div class="hero__ctas" style="justify-content:center"><a class="btn btn--solid magnetic" href="index.html#regalo"><span class="btn-inner">Recibir la meditación gratis <span class="arr">↗</span></span></a><a class="btn btn--ghost magnetic" href="index.html#descubre"><span class="btn-inner">Haz el diagnóstico de 1 minuto</span></a></div>
+  </div>
+</section>
+
+<!-- Detalle del producto -->
+<div class="qv" id="qv" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qvT">
+  <div class="qv__scrim" data-qv-close></div>
+  <article class="qv__panel" data-lenis-prevent>
+    <button class="qv__x" data-qv-close aria-label="Cerrar">×</button>
+    <div class="qv__art" id="qvArt"></div>
+    <div class="qv__body">
+      <span class="mono qv__cat" id="qvCat"></span>
+      <h3 class="qv__t" id="qvT"></h3>
+      <span class="qv__sub" id="qvSub"></span>
+      <p class="qv__d" id="qvD"></p>
+      <div class="qv__tags" id="qvTags"></div>
+      <ul class="qv__get" id="qvGet"></ul>
+      <div class="qv__fit"><span class="mono">Es para ti si…</span><ul id="qvFit"></ul></div>
+      <div class="qv__buy"><div><b id="qvP"></b><small>Pago único · acceso inmediato</small></div><div class="region" role="group" aria-label="Dónde pagas"><button data-region="co">Colombia</button><button data-region="intl">Otro país</button></div></div>
+      <div class="qv__acts"><a class="btn btn--solid" id="qvPay" target="_blank" rel="noopener"><span class="btn-inner">Comprar ahora <span class="arr">↗</span></span></a><button class="btn btn--ghost" id="qvAdd"><span class="btn-inner">+ Guardar</span></button></div>
+      <p class="qv__safe">Pago seguro con Hotmart (PSE, Nequi, Efecty, tarjetas) · Garantía de reembolso desde 7 días · Herramienta de desarrollo personal: no sustituye atención médica ni psicológica</p>
+      <div class="qv__rel"><span class="mono">Para completar tu camino</span><div id="qvRel"></div></div>
+    </div>
+  </article>
+</div>

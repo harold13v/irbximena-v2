@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05041a">
+<script>/* tema guardado antes del primer pintado (sin destellos) */try{var t=localStorage.getItem('irb-theme');if(t==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').setAttribute('content','#F3EFE6')}}catch(e){}</script>
+<title>Ximena Duque Valencia — Fundadora de IRB®</title>
+<meta name="description" content="La historia de Ximena Duque Valencia: de ejecutiva en Pereira y Bogotá a canalizadora de Indigo Ray Balancing®, autora y conferencista TEDx.">
+<meta property="og:title" content="Ximena Duque Valencia — Fundadora de IRB®"><meta property="og:description" content="La historia de Ximena Duque Valencia: de ejecutiva en Pereira y Bogotá a canalizadora de Indigo Ray Balancing®, autora y conferencista TEDx."><meta property="og:locale" content="es_CO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%2305041a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%237A6CF0%27/%3E%3C/svg%3E">
+<link rel="dns-prefetch" href="https://cdn.converteai.net"><link rel="preconnect" href="https://cdn.converteai.net" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/irb.css">
+<link rel="stylesheet" href="css/v4.css">
+<link rel="stylesheet" href="css/v5.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/v8.css">
+</head>
+<body class="" data-page="ximena" data-ray="1">
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="ray" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span>Ver</span></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="pt" id="pt" aria-hidden="true"><i style="background:#7A6CF0"></i><i style="background:#E2574E"></i><i style="background:#FF4A3D"></i><i style="background:#FFD141"></i><i style="background:#8BD336"></i><i style="background:#3D8BFF"></i><i style="background:#A35BD9"></i><i style="background:#F196CE"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="specGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0.000" stop-color="#7A6CF0"/><stop offset="0.143" stop-color="#E2574E"/><stop offset="0.286" stop-color="#FF4A3D"/><stop offset="0.429" stop-color="#FFD141"/><stop offset="0.571" stop-color="#8BD336"/><stop offset="0.714" stop-color="#3D8BFF"/><stop offset="0.857" stop-color="#A35BD9"/><stop offset="1.000" stop-color="#F196CE"/></linearGradient>
+</defs></svg>
+<header class="nav" id="nav">
+  <a class="nav__logo" href="index.html" aria-label="IRB® Ximena Duque Valencia — inicio"><img src="media/logo-white.png" alt="IRB® Ximena Duque Valencia" width="150" height="26"></a>
+  <nav class="nav__links" aria-label="Principal"><a href="que-es-irb.html" data-nav="que-es">Qué es IRB®</a><a href="escuela.html" data-nav="escuela">Escuela</a><a href="tienda.html" data-nav="tienda">Tienda</a><a href="sesiones.html" data-nav="sesiones">Sesiones</a><a href="ximena.html" data-nav="ximena">Ximena</a><a href="equipo.html" data-nav="equipo">Equipo</a></nav>
+  <div class="nav__right">
+    <button class="sound" id="soundBtn" aria-pressed="false" aria-label="Activar sonido ambiente"><span class="sound__bars"><i></i><i></i><i></i><i></i></span><span class="sound__txt">Sonido</span></button>
+    <button class="themebtn" id="themeBtn" aria-pressed="false" aria-label="Cambiar a modo día"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moonMask"><rect x="-10" y="-10" width="44" height="44" fill="#fff"/><circle class="bite" cx="17" cy="7" r="7" fill="#000"/></mask><g class="rays"><line x1="12" y1="1.5" x2="12" y2="3.8" transform="rotate(0 12 12)"/><line x1="12" y1="1.5" x2="12" y2="3.8" transform="rotate(45 12 12)"/><line x1="12" y1="1.5" x2="12" y2="3.8" transform="rotate(90 12 12)"/><line x1="12" y1="1.5" x2="12" y2="3.8" transform="rotate(135 12 12)"/><line x1="12" y1="1.5" x2="12" y2="3.8" transform="rotate(180 12 12)"/><line x1="12" y1="1.5" x2="12" y2="3.8" transform="rotate(225 12 12)"/><line x1="12" y1="1.5" x2="12" y2="3.8" transform="rotate(270 12 12)"/><line x1="12" y1="1.5" x2="12" y2="3.8" transform="rotate(315 12 12)"/></g><circle class="orb" cx="12" cy="12" r="6.2" mask="url(#moonMask)"/></svg></button>
+    <button class="cartbtn" id="cartBtn" aria-label="Abrir tu selección"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><b data-cart-count>0</b></button>
+    <a class="btn btn--solid nav__cta magnetic" href="index.html#regalo"><span class="btn-inner">Meditación gratuita</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-hidden="true" aria-label="Menú completo">
+  <div class="menu__big">
+    <a href="index.html" style="--c:#7A6CF0"><small>01</small>Inicio</a>
+    <a href="que-es-irb.html" style="--c:#E2574E"><small>02</small>Qué es IRB®</a>
+    <a href="escuela.html" style="--c:#FF4A3D"><small>03</small>Escuela</a>
+    <a href="tienda.html" style="--c:#FFD141"><small>04</small>Tienda</a>
+    <a href="sesiones.html" style="--c:#8BD336"><small>05</small>Sesiones</a>
+    <a href="ximena.html" style="--c:#3D8BFF"><small>06</small>Ximena</a>
+    <a href="equipo.html" style="--c:#A35BD9"><small>07</small>Equipo</a>
+    <a href="recursos.html" style="--c:#F196CE"><small>08</small>Recursos</a>
+  </div>
+  <div class="menu__small">
+    <div><h4>Escuela</h4><a href="escuela.html#seminario">Seminario de Iniciación</a><a href="escuela.html#maestria">Gran Maestría IRB®</a><a href="escuela.html#certificaciones">Certificaciones</a><a href="escuela.html#ergonetica">Ergonética</a><a href="escuela.html#retiro">Retiro IRB®</a></div>
+    <div><h4>Tienda</h4><a href="tienda.html#talleres">Talleres online</a><a href="tienda.html#meditaciones">Meditaciones</a><a href="tienda.html#musica">Música</a><a href="tienda.html#conferencias">Conferencias</a><a href="tienda.html#libro">Libro IRB®</a><a href="tienda.html#gratis">Recursos gratis</a></div>
+    <div><h4>Comunidad</h4><a href="equipo.html#maestros">Maestros certificados</a><a href="equipo.html#nancy">Nancy Beltrán</a><a href="https://pionerosdelcambio.com/" target="_blank" rel="noopener">Pioneros del Cambio ↗</a><a href="recursos.html#blog">Blog</a><a href="recursos.html#podcast">Podcast Frecuencia Índigo</a></div>
+    <div><h4>Contacto</h4><a href="https://wa.me/573104283751" target="_blank" rel="noopener">Admisiones +57 310 428 3751</a><a href="https://wa.me/573208832967" target="_blank" rel="noopener">Soporte +57 320 883 2967</a><a href="https://www.instagram.com/ximenaduquevalencia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCMvLj7-kvys86EhZ4cZJ0DA" target="_blank" rel="noopener">YouTube</a></div>
+  </div>
+</nav>
+<div class="cart" id="cart" aria-hidden="true" role="dialog" aria-label="Tu selección" data-lenis-prevent>
+  <div class="cart__scrim" id="cartScrim"></div>
+  <aside class="cart__panel">
+    <div class="cart__top"><span class="eyebrow">Tu selección</span><button class="cart__close" id="cartClose" aria-label="Cerrar tu selección">×</button></div>
+    <h3 class="cart__title">Tu selección</h3>
+    <div class="cart__region"><span>Pago desde</span><button data-region="co">Colombia</button><button data-region="intl">Otro país</button></div>
+    <ul class="cart__list" id="cartList"></ul>
+    <div class="cart__foot"><div class="cart__total"><span>Total estimado</span><b id="cartTotal">—</b></div>
+      <p class="cart__note">Cada producto se paga en su página segura (Hotmart o el sitio de IRB®). Tu selección se guarda solo en este navegador.</p>
+      <a class="btn btn--solid" href="tienda.html"><span class="btn-inner">Seguir explorando <span class="arr">↗</span></span></a></div>
+  </aside>
+</div>
+<main id="main">
+<!-- XIMENA DUQUE VALENCIA ─ ximenaduquevalencia.com/ximena-duque-valencia -->
+<section class="xhero" id="xhero">
+  <div class="xhero__name" aria-hidden="true"><span>Ximena</span><span>Duque</span><span>Valencia</span></div>
+  <figure class="xhero__media">
+    <canvas class="founder__fog" id="xFog" aria-hidden="true"></canvas>
+    <img src="media/ximena-founder.webp" alt="Ximena Duque Valencia, fundadora de IRB®, mirando hacia la derecha" class="xhero__cut">
+  </figure>
+  <div class="xhero__copy">
+    <span class="eyebrow">Fundadora de IRB®</span>
+    <h1 class="sr">Ximena Duque Valencia</h1>
+    <p class="xhero__lead">Ejecutiva, canalizadora, autora #1 Best Seller y conferencista TEDx. Creadora de Indigo Ray Balancing®.</p>
+    <div class="hero__ctas"><button class="btn btn--solid magnetic" data-vturb="ximena"><span class="btn-inner">▶ Conócela en video</span></button><a class="btn btn--ghost magnetic" href="#historia"><span class="btn-inner">Su historia ↓</span></a></div>
+  </div>
+</section>
+
+<!-- Ximena en el mundo -->
+<section class="gallery" aria-label="Ximena en el mundo">
+  <div class="mosaic__head"><span class="eyebrow">Ximena en el mundo</span><h2 class="h-display split">Donde la lleva<br><span class="h-serif">su camino.</span></h2>
+    <p class="lead">Retiros, viajes con la comunidad, cabinas de radio y escenarios. Veinte años llevando IRB® a donde la llaman.</p></div>
+  <div class="mosaic">
+    <figure class="ph "><img src="media/drive/ximena-bali.webp" alt="Ximena Duque Valencia con los brazos abiertos en las escaleras de un templo en Bali" loading="lazy" decoding="async" style="object-position:50% 45%"><figcaption><b>Bali</b>Apertura de vórtice</figcaption></figure>
+    <figure class="ph "><img src="media/drive/ximena-retiro.webp" alt="Ximena Duque Valencia sonriendo durante un retiro, vestida de blanco" loading="lazy" decoding="async"><figcaption><b>Retiro</b>Enseñando en presencia</figcaption></figure>
+    <figure class="ph "><img src="media/drive/ximena-estudio.webp" alt="Ximena Duque Valencia riendo frente al micrófono en una cabina de radio" loading="lazy" decoding="async"><figcaption><b>Medios</b>En cabina</figcaption></figure>
+    <figure class="ph "><img src="media/drive/ximena-piramide.webp" alt="Ximena Duque Valencia con una capa dorada frente a un muro de piedra" loading="lazy" decoding="async" style="object-position:50% 30%"><figcaption>Ximena Duque Valencia</figcaption></figure>
+    <figure class="ph "><img src="media/drive/ximena-grupo.webp" alt="Ximena Duque Valencia junto a estudiantes de IRB®" loading="lazy" decoding="async"><figcaption><b>Comunidad</b>Con sus estudiantes</figcaption></figure>
+  </div>
+</section>
+
+<!-- Línea de vida: scroll horizontal fijado -->
+<section class="life" id="historia">
+  <div class="life__pin">
+    <div class="life__head"><span class="eyebrow">Su historia</span><span class="mono life__n" id="lifeN">01 / 06</span></div>
+    <div class="life__track" id="lifeTrack">
+      <article class="lcard" style="--c:#FFD141"><b>01</b><span class="mono">Pereira</span><h3>Los orígenes</h3><p>Ximena nació en Pereira, Colombia, y estudió en el colegio Los Alpes.</p></article>
+      <article class="lcard" style="--c:#E2574E"><b>02</b><span class="mono">El mundo corporativo</span><h3>Ejecutiva</h3><p>Hizo carrera como ejecutiva en el mundo de la moda: metas, viajes, resultados.</p></article>
+      <article class="lcard" style="--c:#7A6CF0"><b>03</b><span class="mono">El quiebre</span><h3>Un accidente</h3><p>Un accidente automovilístico la detuvo. Dejó su trabajo y empezó a estudiar con sanadores.</p></article>
+      <article class="lcard" style="--c:#3D8BFF"><b>04</b><span class="mono">El mensaje</span><h3>La canalización</h3><p>Una noche escribió durante horas un mensaje que solo entendió cerca de año y medio después.</p></article>
+      <article class="lcard" style="--c:#8BD336"><b>05</b><span class="mono">Indigo Ray Balancing®</span><h3>Nace IRB®</h3><p>Ese mensaje se volvió método, escuela y comunidad. La metodología está registrada.</p></article>
+      <article class="lcard" style="--c:#F196CE"><b>06</b><span class="mono">Hoy</span><h3>Al mundo</h3><p>Su libro es #1 Best Seller y está traducido al inglés. Ha llevado IRB® a escenarios como TEDx.</p></article>
+    </div>
+    <div class="life__bar"><i id="lifeBar"></i></div>
+  </div>
+</section>
+
+<section class="xquote">
+  <blockquote class="xquote__t split">Siempre hay que ser coherente entre lo que piensas, dices y haces desde el amor, para poder manifestar lo que quieres.</blockquote>
+  <span class="mono">— Ximena Duque Valencia</span>
+</section>
+
+<section class="xroles">
+  <div class="xroles__grid" data-stagger>
+    <a class="xrole spot" href="tienda.html#libro" style="--c:#F196CE"><span class="mono">Autora</span><b>IRB®: Transforma el miedo en Amor</b><em>Leer más →</em></a>
+    <a class="xrole spot" href="tienda.html#conferencias" style="--c:#FFD141"><span class="mono">Conferencista</span><b>TEDx y conferencias online</b><em>Ver conferencias →</em></a>
+    <a class="xrole spot" href="escuela.html" style="--c:#E2574E"><span class="mono">Maestra</span><b>Fundadora de la Escuela IRB®</b><em>Ir a la escuela →</em></a>
+    <a class="xrole spot" href="sesiones.html" style="--c:#3D8BFF"><span class="mono">Guía</span><b>Reparentación Origen</b><em>La sesión con Ximena →</em></a>
+  </div>
+</section>
+
+<section class="xpress">
+  <span class="eyebrow">En los medios</span>
+  <div class="xpress__wall" id="pressWall"></div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="footer__cols">
+    <div class="footer__brand"><img src="media/logo-white.png" alt="IRB® Ximena Duque Valencia"><p>Escuela de evolución de la conciencia IRB® Indigo Ray Balancing. Eres un ser único y grandioso.</p>
+      <div class="footer__social"><a href="https://www.instagram.com/ximenaduquevalencia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/XimenaDuqueV" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/channel/UCMvLj7-kvys86EhZ4cZJ0DA" target="_blank" rel="noopener">YouTube</a><a href="https://open.spotify.com/show/2asM4q4OVV6xT19h9BjPSo" target="_blank" rel="noopener">Spotify</a></div></div>
+    <div><h4>Escuela</h4><a href="escuela.html#seminario">Seminario de Iniciación</a><a href="escuela.html#maestria">Gran Maestría</a><a href="escuela.html#certificaciones">Certificaciones</a><a href="https://irbximena.com/pg/retiro/acceder/" target="_blank" rel="noopener">Retiro IRB® ↗</a></div>
+    <div><h4>Tienda</h4><a href="tienda.html#talleres">Talleres online</a><a href="tienda.html#meditaciones">Meditaciones</a><a href="tienda.html#musica">Música</a><a href="tienda.html#conferencias">Conferencias</a><a href="tienda.html#libro">Libro IRB®</a></div>
+    <div><h4>IRB®</h4><a href="que-es-irb.html">¿Qué es IRB®?</a><a href="ximena.html">Ximena Duque Valencia</a><a href="equipo.html">Equipo y maestros</a><a href="sesiones.html">Sesiones personalizadas</a><a href="recursos.html">Recursos y blog</a></div>
+    <div><h4>Líneas oficiales</h4><a href="https://wa.me/573104283751" target="_blank" rel="noopener">Admisiones · +57 310 428 3751</a><a href="https://wa.me/573208832967" target="_blank" rel="noopener">Soporte · +57 320 883 2967</a><a href="https://wa.me/573202056007" target="_blank" rel="noopener">Facturación · +57 320 205 6007</a></div>
+  </div>
+  <div class="footer__legal"><span>Sede AKXUM: Calle 106 B # 23-17, Int. 203, Bogotá, Colombia</span>
+    <span><a href="https://ximenaduquevalencia.com/politica-de-privacidad/" target="_blank" rel="noopener">Privacidad</a> · <a href="https://ximenaduquevalencia.com/politica-de-terminos-de-uso/" target="_blank" rel="noopener">Términos</a> · <a href="https://ximenaduquevalencia.com/politica-tratamiento-informacion/" target="_blank" rel="noopener">Tratamiento de datos</a> · <a href="https://ximenaduquevalencia.com/politica-de-cookies/" target="_blank" rel="noopener">Cookies</a></span>
+    <span>© IRB® Ximena Duque Valencia · KORADI · Indigo Ray Balancing® es una metodología registrada</span></div>
+</footer>
+<div class="dock" id="dock"><a href="index.html#regalo">Meditación gratis</a><a href="tienda.html">Tienda</a></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video" data-lenis-prevent><div class="modal__box" id="modalBox"></div><button class="modal__close" id="modalClose" aria-label="Cerrar">×</button></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/page.bundle.js"></script>
+<script>
+  /* Seguro: si algo impide arrancar, el loader nunca deja la página bloqueada */
+  setTimeout(function () { if (!document.body.classList.contains('is-loading')) return; var l = document.querySelector('.loader'); if (l) l.remove(); document.body.classList.remove('is-loading'); }, 6000);
+</script>
+</body>
+</html>

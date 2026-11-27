@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+public/css
+public/js
+public/media
+public/vendor
+public/fonts
+content
+next-env.d.ts
+*.tsbuildinfo
