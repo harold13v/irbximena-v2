@@ -21,7 +21,7 @@ import { gsap, ScrollTrigger, lenis, scrollTo, loops, cursorOn, hideToast, toast
 // Con CONFIG.heroLetters = true o ?letras=1 vuelve la versión anterior: video dentro de las letras IRB (canvas).
 const heroLetters = CONFIG.heroLetters || new URLSearchParams(location.search).has('letras');
 document.body.classList.toggle('hero-full', !heroLetters);
-const heroVid = $('#heroVideo');
+const heroVid = $('#heroVideo'), heroVeil = $('.hero__veil');
 let heroVT;
 if (heroLetters) {
   heroVid.remove();
@@ -34,24 +34,35 @@ if (heroLetters) {
   loops.push(dt => heroVT.draw(dt, S.heroP));
 } else {
   $('#heroCv').remove();
-  // 1080p (reescalado y afinado desde el original de 720p) en escritorio; 720p en móvil o con red lenta
+  // 1080p (reescalado y afinado desde el original de 720p) en escritorio; 720p en móvil o con red lenta.
+  // El clip tiene el final fundido con el inicio: el loop no se nota.
   const cn = navigator.connection || {}, slow = cn.saveData || /(^|-)(2g|3g)$/.test(cn.effectiveType || '');
+  heroVid.muted = true; heroVid.defaultMuted = true; heroVid.autoplay = true;
   heroVid.src = innerWidth >= 900 && !slow ? CONFIG.heroVideo.hd : CONFIG.heroVideo.sd;
   heroVid.addEventListener('playing', () => heroVid.classList.add('is-on'), { once: true });
-  const vidPaused = { v: false };
+  // siempre reproduciendo: solo se detiene si la persona pulsa "Detener video"
   heroVT = {
-    paused: false,
-    setActive(on) { if (on && !this.paused) heroVid.play().catch(() => {}); else heroVid.pause(); },
-    setPaused(p) { this.paused = p; vidPaused.v = p; p ? heroVid.pause() : heroVid.play().catch(() => {}); }
+    paused: REDUCED,
+    setActive() { if (!this.paused) heroVid.play().catch(() => {}); },
+    setPaused(p) { this.paused = p; p ? heroVid.pause() : heroVid.play().catch(() => {}); }
   };
-  if (REDUCED) heroVT.setPaused(true);
+  const resume = () => { if (!heroVT.paused && heroVid.paused) heroVid.play().catch(() => {}); };
+  heroVid.addEventListener('pause', () => setTimeout(resume, 120));
+  heroVid.addEventListener('ended', () => { heroVid.currentTime = 0; resume(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
+  addEventListener('pointerdown', resume, { once: true }); // iOS en ahorro de energía: arranca con el primer toque
+  setInterval(resume, 2000);
+  resume();
   S.rayOff = true;
 }
 const pauseBtn = $('#heroPause');
-pauseBtn.addEventListener('click', () => {
-  const p = !heroVT.paused; heroVT.setPaused(p);
-  pauseBtn.setAttribute('aria-pressed', p); $('span', pauseBtn).textContent = p ? 'Reanudar' : 'Pausar';
-});
+const syncBtn = () => {
+  const p = heroVT.paused; pauseBtn.setAttribute('aria-pressed', p); pauseBtn.classList.toggle('is-paused', p);
+  $('span', pauseBtn).textContent = p ? 'Reproducir video' : 'Detener video';
+  pauseBtn.setAttribute('aria-label', p ? 'Reproducir el video de fondo' : 'Detener el video de fondo');
+};
+pauseBtn.addEventListener('click', () => { heroVT.setPaused(!heroVT.paused); syncBtn(); });
+syncBtn();
 
 /* ---------------------------------------------------------------------------
    Loader → entrada del hero (el texto es visible desde el primer segundo)
@@ -106,17 +117,20 @@ ScrollTrigger.create({
     if (heroLetters) $('#heroCv').style.opacity = 1 - smooth(.9, 1, p);
     else {
       // el video se acerca un poco y se funde a negro índigo antes de que llegue el rayo
-      heroVid.style.transform = `scale(${1 + p * .06})`;
-      heroVid.style.opacity = 1 - smooth(.72, .98, p);
+      // el video se disuelve en la luz de fondo (sin bordes): se acerca, se desenfoca un poco y se funde
+      const f = smooth(.42, .92, p);
+      heroVid.style.transform = `scale(${1 + p * .08})`;
+      heroVid.style.opacity = heroVeil.style.opacity = 1 - f;
+      pauseBtn.style.opacity = 1 - smooth(.2, .4, p); pauseBtn.style.visibility = p > .4 ? 'hidden' : 'visible';
       // mientras el video tapa toda la pantalla, el rayo WebGL de fondo no se dibuja (ahorra GPU)
-      S.rayOff = p < .7;
+      S.rayOff = p < .3;
     }
     // con el video ya a pantalla completa: invitación a verlo entero, con sonido
     const w = heroLetters ? smooth(.6, .68, p) * (1 - smooth(.88, .95, p)) : smooth(.22, .32, p) * (1 - smooth(.6, .7, p));
     heroWatch.style.opacity = w; heroWatch.style.transform = `translate3d(-50%,${(1 - w) * 30}px,0)`; heroWatch.style.visibility = w > .01 ? 'visible' : 'hidden';
     S.beam = 1 - smooth(.04, .4, p) * .84;
   },
-  onToggle: s => { heroVT.setActive(s.isActive); if (!s.isActive) S.rayOff = false; }
+  onToggle: s => { heroVT.setActive(s.isActive); if (!s.isActive) S.rayOff = false; if (s.isActive && !heroLetters) heroVid.play().catch(() => {}); }
 });
 
 /* ==========================================================================

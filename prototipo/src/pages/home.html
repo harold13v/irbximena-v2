@@ -22,6 +22,7 @@
     <!-- video del hero nativo (sin canvas ni streaming): lo decodifica la GPU, loop sin cortes -->
     <video class="hero__video" id="heroVideo" muted playsinline loop preload="auto" poster="media/hero-poster.webp" aria-hidden="true" disablepictureinpicture></video>
     <div class="hero__veil" aria-hidden="true"></div>
+    <button class="vidctl" id="heroPause" aria-pressed="false" aria-label="Detener el video de fondo"><svg class="i-pause" width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect x="1" width="3" height="10"/><rect x="6" width="3" height="10"/></svg><svg class="i-play" width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M1.5 0v10l8-5z"/></svg><span>Detener video</span></button>
     <div class="hero__ui" id="heroUi">
       <div class="hero__top">
         <span class="eyebrow">IRB® · Escuela de evolución de la conciencia</span>
@@ -39,7 +40,6 @@
         </div>
         <div class="hero__proof">
           <span><b>200 mil+</b> personas</span><span><b>18</b> países</span><span><b>20</b> años</span><span><b>TEDx</b> · #1 Best Seller</span>
-          <button class="pause" id="heroPause" aria-pressed="false" aria-label="Pausar movimiento de fondo"><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect x="1" width="3" height="10"/><rect x="6" width="3" height="10"/></svg><span>Pausar</span></button>
         </div>
       </div>
     </div>
@@ -60,7 +60,7 @@
     <div class="strike__words" id="strikeWords">
       <p class="strike__name"><span><b>I</b>ndigo</span><span><b>R</b>ay</span><span><b>B</b>alancing</span></p>
       <i class="strike__rule" aria-hidden="true"></i>
-      <p class="strike__line">Una sola luz que se abre en <em>ocho colores</em>,<br>uno por cada área de tu vida.</p>
+      <p class="strike__line">Una sola luz <br>que se abre en <em>ocho colores</em>, <br>uno por cada área <br>de tu vida.</p>
     </div>
   </div>
 </section>
