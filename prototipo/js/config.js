@@ -48,6 +48,8 @@ export const CONFIG = {
   /* Hero: escenas dentro de las letras IRB.
      Hoy: Ximena en 2.5D (silueta + fondo con profundidad). Cuando haya clips del video de Ximena,
      agregar { type: 'video', src: 'media/ximena-01.mp4', poster: '...', fx: .5, fy: .4, z: 1.1 } y se alternan solos. */
+  /* true = el video se ve dentro de las letras IRB; false = video a pantalla completa */
+  heroLetters: false,
   heroScenes: [
     // Video de las letras (VTurb vid-6af96382316ca0a2a4f72883, streaming HLS), siempre en loop y mudo.
     // Mientras carga —o si la red falla— se ve el respaldo local (galaxia) y el video entra en fundido.

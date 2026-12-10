@@ -16,7 +16,12 @@ import { gsap, ScrollTrigger, lenis, scrollTo, loops, cursorOn, hideToast, toast
 /* ==========================================================================
    01 · HERO — "IRB" con Ximena dentro (escena 2.5D) y su luz alrededor
    ========================================================================== */
+// Hero sin las letras IRB atravesando el video (pedido de Lorena, dic 2026).
+// Para comparar con la versión anterior: abrir la página con ?letras=1
+const heroLetters = CONFIG.heroLetters || new URLSearchParams(location.search).has('letras');
+document.body.classList.toggle('hero-full', !heroLetters);
 const heroVT = new VideoType($('#heroCv'), {
+  letters: heroLetters, grade: heroLetters ? undefined : 'none',
   scenes: CONFIG.heroScenes, text: 'IRB', stack: true, zoom: true, zoomFrom: .03, zoomTo: .64, ambient: .62,
   font: px => `900 ${px}px Archivo`, stretch: 'extra-expanded', tracking: '-0.02em',
   wFrac: .84, hFrac: .5, cy: .4, stackH: .155, stackCy: .31

@@ -230,6 +230,18 @@ export class VideoType {
       g.addColorStop(0, `rgba(${bg},${(o.veil ?? .25) + L * .5})`); g.addColorStop(1, `rgba(${bg},${(o.veilEdge ?? .85) + L * .13})`);
       ctx.fillStyle = g; ctx.fillRect(0, 0, this.cv.width, this.cv.height);
     }
+    // sin letras (letters: false): el video ocupa todo el hero, sin la máscara "IRB"
+    if (o.letters === false) {
+      ctx.drawImage(this.layer, 0, 0);
+      const cw = this.cv.width, ch = this.cv.height, L = S.light || 0;
+      const bg = [5 + 238 * L, 4 + 235 * L, 26 + 204 * L].map(Math.round).join(',');
+      // velo para que el titular y los botones se lean sobre el video (más denso abajo, donde va el texto)
+      const v = ctx.createLinearGradient(0, 0, 0, ch), k = 1 - smooth(.3, .7, p) * .7;
+      v.addColorStop(0, `rgba(${bg},${(.45 + L * .2) * k})`); v.addColorStop(.35, `rgba(${bg},${(.12 + L * .2) * k})`);
+      v.addColorStop(.62, `rgba(${bg},${(.35 + L * .25) * k})`); v.addColorStop(1, `rgba(${bg},${(.88 + L * .1) * k})`);
+      ctx.fillStyle = v; ctx.fillRect(0, 0, cw, ch);
+      return;
+    }
     const scale = o.zoom ? Math.exp(Math.log(this.maxScale) * Math.pow(zoomT, 2.1)) : (o.scaleAt ? o.scaleAt(p) : 1);
     const masked = !(o.zoom && zoomT >= .999), F = this.focus;
     if (masked) {
