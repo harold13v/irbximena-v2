@@ -76,7 +76,7 @@
 </div>
 <nav class="ascenso" aria-label="Recorrido de la página">
   <a href="#hero" style="--c:var(--s1)" data-sec="hero"><span>Inicio</span><i></i></a>
-  <a href="#bienvenida" style="--c:var(--s2)" data-sec="bienvenida"><span>Bienvenida</span><i></i></a>
+  <a href="#rayo" style="--c:var(--s1)" data-sec="rayo"><span>El rayo</span><i></i></a>
   <a href="#que" style="--c:var(--s2)" data-sec="que"><span>Qué es</span><i></i></a>
   <a href="#transforma" style="--c:var(--s3)" data-sec="transforma"><span>Miedo → amor</span><i></i></a>
   <a href="#adn" style="--c:var(--s4)" data-sec="adn"><span>El método</span><i></i></a>
@@ -91,7 +91,7 @@
 <!-- 01 · HERO ────────────────────────────────────────────────────────────────
      Las letras IRB son ventanas a Ximena (escena 2.5D con profundidad); alrededor,
      la misma escena desenfocada ilumina el fondo. Texto y CTA visibles desde el
-     primer segundo. Al bajar, el scroll atraviesa la "I" y llega su video de bienvenida. -->
+     primer segundo. Al bajar, llega el rayo (sección #rayo). -->
 <section class="hero" id="hero" data-sec="hero" aria-label="IRB® Indigo Ray Balancing">
   <div class="hero__stage">
     <canvas id="heroCv" aria-hidden="true"></canvas>
@@ -107,7 +107,7 @@
           <p class="hero__sub">Talleres, formación y retiros para activar el poder que habita en ti y transformar tu vida personal, espiritual y financiera.</p>
           <div class="hero__ctas">
             <a class="btn btn--solid magnetic" href="#descubre"><span class="btn-inner">¿Nuevo? Empieza aquí <span class="arr">↗</span></span></a>
-            <a class="btn btn--ghost magnetic" href="#bienvenida"><span class="btn-inner">▶ Mensaje de Ximena</span></a>
+            <button class="btn btn--ghost magnetic" data-vturb="ximena"><span class="btn-inner">▶ Mensaje de Ximena</span></button>
           </div>
         </div>
         <div class="hero__proof">
@@ -124,22 +124,15 @@
   </div>
 </section>
 
-<!-- 01b · BIENVENIDA ─ el video de Ximena crece con el scroll hasta pantalla completa -->
-<section class="welcome" id="bienvenida" data-sec="bienvenida" aria-label="Video de bienvenida de Ximena">
-  <div class="welcome__stage">
-    <div class="welcome__head" id="welcomeHead">
-      <span class="eyebrow">Bienvenida</span>
-      <h2 class="h-display">Conoce IRB®<br><span class="h-serif">en palabras de Ximena.</span></h2>
-    </div>
-    <div class="welcome__frame" id="welcomeFrame">
-      <div class="welcome__player" id="welcomePlayer">
-        <img src="media/bienvenida-poster.webp" alt="Ximena Duque Valencia" class="welcome__poster">
-        <button class="welcome__play magnetic" id="welcomePlay" aria-label="Reproducir el video: quién es Ximena Duque Valencia">
-          <span class="welcome__ring"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
-        </button>
-        <div class="welcome__meta"><span class="mono">Video · Quién es Ximena</span><span>Ximena Duque Valencia</span></div>
-      </div>
-      <i class="welcome__corner tl"></i><i class="welcome__corner tr"></i><i class="welcome__corner bl"></i><i class="welcome__corner br"></i>
+<!-- 01b · EL RAYO ─ transición entre el hero y "Qué es": un rayo índigo cae, golpea,
+     se vuelve un haz recto, atraviesa un prisma y se abre en los 8 colores de IRB®. -->
+<section class="strike" id="rayo" data-sec="rayo" aria-label="Indigo Ray Balancing: un rayo de luz que se abre en ocho colores">
+  <div class="strike__stage" id="strikeStage">
+    <canvas id="strikeCv" aria-hidden="true"></canvas>
+    <div class="strike__flash" id="strikeFlash" aria-hidden="true"></div>
+    <div class="strike__words" id="strikeWords">
+      <p class="strike__name"><span><b>I</b>ndigo</span><span><b>R</b>ay</span><span><b>B</b>alancing</span></p>
+      <p class="strike__line">Una sola luz. <em class="spec-text">Ocho colores.</em><br>Todas las áreas de tu vida.</p>
     </div>
   </div>
 </section>

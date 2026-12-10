@@ -23,11 +23,17 @@ function attachHls(v, url, sc) {
     if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = url; v.load(); return; }
     loadScript('vendor/hls.light.min.js').then(() => {
       if (!window.Hls || !window.Hls.isSupported()) return rej(new Error('sin MSE'));
-      const small = innerWidth < 700;
-      const h = new window.Hls({ startLevel: small ? 1 : 2, capLevelToPlayerSize: false, maxBufferLength: 24, backBufferLength: 30 });
+      // Calidad: el hero es lo primero que se ve, así que va siempre en la calidad más alta del
+      // stream (720p, ~2,4 Mbps, 21 s en loop). Antes arrancaba en un nivel bajo y el ABR podía
+      // quedarse ahí: eso era lo "pixelado". Solo con ahorro de datos o red 2G/3G se deja en automático.
+      const cn = navigator.connection || {}, slow = cn.saveData || /(^|-)(2g|3g)$/.test(cn.effectiveType || '');
+      const h = new window.Hls({ startLevel: -1, capLevelToPlayerSize: false, maxBufferLength: 24, backBufferLength: 30, abrEwmaDefaultEstimate: 5e6 });
       if (sc) sc.hlsObj = h;
-      // arranca en calidad media (rápido) y luego el ABR sube a HD cuando la red lo permite
-      h.on(window.Hls.Events.MANIFEST_PARSED, () => { h.nextLevel = -1; });
+      h.on(window.Hls.Events.MANIFEST_PARSED, (e, d) => {
+        const lv = d.levels || h.levels || []; let top = 0;
+        lv.forEach((l, i) => { if ((l.height || 0) > (lv[top].height || 0)) top = i; });
+        if (slow) h.nextLevel = -1; else { h.startLevel = top; h.currentLevel = top; }
+      });
       let tries = 0;
       h.on(window.Hls.Events.ERROR, (e, d) => {
         if (!d.fatal) return;
@@ -156,8 +162,9 @@ export class VideoType {
       const frame = (v, img) => v && v.readyState >= 2 && v.videoWidth ? { el: v, w: v.videoWidth, h: v.videoHeight } : ok(img) ? { el: img, w: img.naturalWidth, h: img.naturalHeight } : null;
       const put = (f, z, fx, fy, a) => {
         if (!f) return;
-        const k = Math.max(W / f.w, H / f.h) * z * (1.04 + Math.min(t, 60) * .002), dw = f.w * k, dh = f.h * k;
+        const k = Math.max(W / f.w, H / f.h) * z * (1.04 + Math.min(t, 60) * .0008), dw = f.w * k, dh = f.h * k;
         const ox = Math.min(0, Math.max(W - dw, W / 2 - dw * fx)), oy = Math.min(0, Math.max(H - dh, H / 2 - dh * fy));
+        c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
         c.globalAlpha = a; c.drawImage(f.el, ox - mx * 14, oy + my * 10, dw, dh); c.globalAlpha = 1;
       };
       const live = s.live && s.stream.readyState >= 2;

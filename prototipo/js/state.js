@@ -1,5 +1,5 @@
 /* Estado compartido entre módulos (shader, audio, secciones) */
-export const S = { mx: .5, my: .5, tmx: .5, tmy: .5, scroll: 0, love: 0, slider: 0, beam: 1, flash: 0, heroP: 0, flood: 0, ax: .5, rayOff: false };
+export const S = { mx: .5, my: .5, tmx: .5, tmy: .5, scroll: 0, love: 0, slider: 0, beam: 1, flash: 0, heroP: 0, flood: 0, ax: .5, rayOff: false, prism: 0 };
 export const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const TOUCH = matchMedia('(hover: none), (pointer: coarse)').matches;
 export const isMobile = () => innerWidth <= 900;

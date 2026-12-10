@@ -7,6 +7,7 @@
 import { S, REDUCED, TOUCH, isMobile, $, $$, store, haptic, clamp, smooth } from './state.js';
 import { CONFIG, SPECTRUM } from './config.js';
 import { VideoType } from './videotype.js';
+import { initStrike } from './strike.js';
 import { sound } from './audio.js';
 
 import { PAISES, PRODUCTOS } from './data.js';
@@ -94,38 +95,9 @@ ScrollTrigger.create({
 });
 
 /* ==========================================================================
-   01b · BIENVENIDA — el video crece con el scroll; se reproduce en el sitio
+   01b · EL RAYO — transición hero → "Qué es"
    ========================================================================== */
-(() => {
-  const sec = $('#bienvenida'), frame = $('#welcomeFrame'), head = $('#welcomeHead'), poster = $('.welcome__poster', sec), player = $('#welcomePlayer');
-  let mounted = false, st = null;
-  // precarga discreta cuando el visitante se acerca (el reproductor oficial de VTurb se monta al pulsar)
-  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { VTURB.preload('ximena'); o.disconnect(); } }, { rootMargin: '120% 0px' }).observe(sec);
-  st = ScrollTrigger.create({
-    trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: true,
-    onUpdate: s => {
-      const k = smooth(.32, .78, s.progress), m = isMobile();
-      const it = (m ? 34 : 30) * (1 - k), il = (m ? 6 : 22) * (1 - k), ib = (m ? 26 : 12) * (1 - k);
-      frame.style.setProperty('--it', it + '%'); frame.style.setProperty('--il', il + '%'); frame.style.setProperty('--ib', ib + '%');
-      frame.style.setProperty('--r', (26 * (1 - k)) + 'px'); frame.style.setProperty('--co', 1 - k);
-      poster.style.setProperty('--ps', 1.12 - .12 * k);
-      head.style.opacity = 1 - smooth(.5, .72, s.progress); head.style.transform = `translateY(${-smooth(.5, .75, s.progress) * 40}px)`;
-    }
-  });
-  const play = () => {
-    if (!mounted) { mounted = true; mountVturb(player, 'ximena'); }
-    sec.classList.add('is-playing'); sound.duck(true);
-    scrollTo(st.end - innerHeight * .02);
-  };
-  $('#welcomePlay').addEventListener('click', play);
-  cursorOn($('#welcomePlay'), 'Ver');
-  // en la home, "ver el video de Ximena" (hero y fundadora) lleva a este mismo reproductor:
-  // un solo video en la página, sin duplicar el reproductor
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-vturb="ximena"]'); if (!b) return;
-    e.preventDefault(); e.stopImmediatePropagation(); play();
-  }, true);
-})();
+initStrike();
 
 /* ascenso: sección activa (indicador lateral + color de acento) */
 const ascLinks = $$('.ascenso a');

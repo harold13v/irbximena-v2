@@ -53,7 +53,7 @@ export const CONFIG = {
   heroScenes: [
     // Video de las letras (VTurb vid-6af96382316ca0a2a4f72883, streaming HLS), siempre en loop y mudo.
     // Mientras carga —o si la red falla— se ve el respaldo local (galaxia) y el video entra en fundido.
-    { type: 'video', hls: 'https://cdn.converteai.net/642b6263-14fd-4a98-8a8d-aaad23494ac4/6af9637bf5f35a3e0ae70e6a/main.m3u8', src: 'media/galaxia.mp4', sz: 1.25, sfx: .52, sfy: .3, z: 1, fx: .5, fy: .5 }
+    { type: 'video', hls: 'https://cdn.converteai.net/642b6263-14fd-4a98-8a8d-aaad23494ac4/6af9637bf5f35a3e0ae70e6a/main.m3u8', src: 'media/galaxia.mp4', sz: 1, sfx: .52, sfy: .3, z: 1, fx: .5, fy: .5 }
   ],
 
   /* Diagnóstico: cada opción suma a una puerta (índice de CONFIG.puertas). */

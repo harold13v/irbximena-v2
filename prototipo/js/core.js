@@ -70,7 +70,7 @@ gsap.ticker.add((time, dtMs) => {
   const dt = Math.min(dtMs / 1000, .05), now = performance.now();
   S.mx += (S.tmx - S.mx) * .045; S.my += (S.tmy - S.my) * .045;
   if (!TOUCH && cur) { px += (cx - px) * .18; py += (cy - py) * .18; cur.style.transform = `translate3d(${px}px,${py}px,0)`; dot.style.transform = `translate3d(${cx}px,${cy}px,0)`; }
-  const target = Math.max(S.slider, Math.min(1, S.scroll * 1.1) * .82);
+  const target = Math.max(S.slider, S.prism, Math.min(1, S.scroll * 1.1) * .82);
   S.love += (target - S.love) * .05;
   ray.draw(now);
   for (const f of loops) f(dt, now);

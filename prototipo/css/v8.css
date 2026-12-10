@@ -184,3 +184,23 @@ html[data-theme="light"] :is(.first__steps li, .exp__grid article, .enroll__box,
 :is(.event__body, .bridge__card.has-photo, .band__copy, .retreat__in) .btn--ghost { border-color: rgba(243, 239, 230, .55); color: #f3efe6 !important; }
 :is(.event__body, .bridge__card.has-photo, .band__copy, .retreat__in) .btn .btn-inner { color: inherit !important; }
 .btn .btn-inner { color: inherit; }
+
+/* ── El rayo: transición hero → Qué es (js/strike.js) ───────────────────────── */
+.strike { position: relative; height: 300vh; z-index: 1; }
+.strike__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; will-change: transform; }
+#strikeCv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.strike__flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 3; background: radial-gradient(circle at 50% 54%, #fff 0, #e6e1ff 18%, #7A6CF0 55%, #2a1f8f 100%); mix-blend-mode: screen; }
+.strike__words { position: absolute; left: var(--pad); right: var(--pad); top: 11vh; z-index: 2; text-align: center; pointer-events: none; color: #f3efe6; }
+.strike__name { display: flex; justify-content: center; flex-wrap: wrap; gap: .18em .32em; font-family: var(--display); font-stretch: 125%; font-weight: 300; font-size: clamp(38px, 7.2vw, 132px); line-height: .95; letter-spacing: -.02em; text-transform: uppercase; }
+.strike__name span { display: inline-block; opacity: 0; will-change: transform, opacity, filter; text-shadow: 0 0 40px rgba(122,108,240,.55), 0 2px 30px rgba(5,4,26,.6); }
+.strike__name b { font-weight: 800; color: #b9b1ff; }
+.strike__name span:nth-child(2) b { color: #FFD141; }
+.strike__name span:nth-child(3) b { color: #F196CE; }
+.strike__line { margin-top: 2.2vh; opacity: 0; text-shadow: 0 2px 24px rgba(5,4,26,.8); font-size: clamp(17px, 1.6vw, 24px); line-height: 1.45; letter-spacing: .01em; }
+.strike__line em { font-family: "Bodoni Moda", serif; }
+/* en tema Día la sección sigue siendo de noche: la luz necesita oscuridad */
+html[data-theme="light"] .strike__stage { background: #05041a; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+@media (max-width: 900px) { .strike { height: 240vh; } .strike__words { top: 13vh; } }
+/* hero sin letras: menos recorrido de scroll antes del rayo */
+body.hero-full .hero { height: 200vh; }
+@media (max-width: 900px) { body.hero-full .hero { height: 180vh; } }
