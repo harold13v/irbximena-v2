@@ -19,6 +19,9 @@
 <section class="hero" id="hero" data-sec="hero" aria-label="IRB® Indigo Ray Balancing">
   <div class="hero__stage">
     <canvas id="heroCv" aria-hidden="true"></canvas>
+    <!-- video del hero nativo (sin canvas ni streaming): lo decodifica la GPU, loop sin cortes -->
+    <video class="hero__video" id="heroVideo" muted playsinline loop preload="auto" poster="media/hero-poster.webp" aria-hidden="true" disablepictureinpicture></video>
+    <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__ui" id="heroUi">
       <div class="hero__top">
         <span class="eyebrow">IRB® · Escuela de evolución de la conciencia</span>
@@ -56,7 +59,8 @@
     <div class="strike__flash" id="strikeFlash" aria-hidden="true"></div>
     <div class="strike__words" id="strikeWords">
       <p class="strike__name"><span><b>I</b>ndigo</span><span><b>R</b>ay</span><span><b>B</b>alancing</span></p>
-      <p class="strike__line">Una sola luz. <em class="spec-text">Ocho colores.</em><br>Todas las áreas de tu vida.</p>
+      <i class="strike__rule" aria-hidden="true"></i>
+      <p class="strike__line">Una sola luz que se abre en <em>ocho colores</em>,<br>uno por cada área de tu vida.</p>
     </div>
   </div>
 </section>

@@ -17,18 +17,36 @@ import { gsap, ScrollTrigger, lenis, scrollTo, loops, cursorOn, hideToast, toast
 /* ==========================================================================
    01 · HERO — "IRB" con Ximena dentro (escena 2.5D) y su luz alrededor
    ========================================================================== */
-// Hero sin las letras IRB atravesando el video (pedido de Lorena, dic 2026).
-// Para comparar con la versión anterior: abrir la página con ?letras=1
+// Hero: por defecto el video ocupa toda la pantalla como <video> nativo (pedido de Lorena, dic 2026).
+// Con CONFIG.heroLetters = true o ?letras=1 vuelve la versión anterior: video dentro de las letras IRB (canvas).
 const heroLetters = CONFIG.heroLetters || new URLSearchParams(location.search).has('letras');
 document.body.classList.toggle('hero-full', !heroLetters);
-const heroVT = new VideoType($('#heroCv'), {
-  letters: heroLetters, grade: heroLetters ? undefined : 'none',
-  scenes: CONFIG.heroScenes, text: 'IRB', stack: true, zoom: true, zoomFrom: .03, zoomTo: .64, ambient: .62,
-  font: px => `900 ${px}px Archivo`, stretch: 'extra-expanded', tracking: '-0.02em',
-  wFrac: .84, hFrac: .5, cy: .4, stackH: .155, stackCy: .31
-});
-heroVT.init();
-loops.push(dt => heroVT.draw(dt, S.heroP));
+const heroVid = $('#heroVideo');
+let heroVT;
+if (heroLetters) {
+  heroVid.remove();
+  heroVT = new VideoType($('#heroCv'), {
+    scenes: CONFIG.heroScenes, text: 'IRB', stack: true, zoom: true, zoomFrom: .03, zoomTo: .64, ambient: .62,
+    font: px => `900 ${px}px Archivo`, stretch: 'extra-expanded', tracking: '-0.02em',
+    wFrac: .84, hFrac: .5, cy: .4, stackH: .155, stackCy: .31
+  });
+  heroVT.init();
+  loops.push(dt => heroVT.draw(dt, S.heroP));
+} else {
+  $('#heroCv').remove();
+  // 1080p (reescalado y afinado desde el original de 720p) en escritorio; 720p en móvil o con red lenta
+  const cn = navigator.connection || {}, slow = cn.saveData || /(^|-)(2g|3g)$/.test(cn.effectiveType || '');
+  heroVid.src = innerWidth >= 900 && !slow ? CONFIG.heroVideo.hd : CONFIG.heroVideo.sd;
+  heroVid.addEventListener('playing', () => heroVid.classList.add('is-on'), { once: true });
+  const vidPaused = { v: false };
+  heroVT = {
+    paused: false,
+    setActive(on) { if (on && !this.paused) heroVid.play().catch(() => {}); else heroVid.pause(); },
+    setPaused(p) { this.paused = p; vidPaused.v = p; p ? heroVid.pause() : heroVid.play().catch(() => {}); }
+  };
+  if (REDUCED) heroVT.setPaused(true);
+  S.rayOff = true;
+}
 const pauseBtn = $('#heroPause');
 pauseBtn.addEventListener('click', () => {
   const p = !heroVT.paused; heroVT.setPaused(p);
@@ -47,7 +65,7 @@ function intro() {
   heroVT.setActive(true);
   if (!REDUCED) {
     gsap.timeline()
-      .from('#heroCv', { opacity: 0, scale: 1.08, duration: 1.8, ease: 'expo.out' }, 0)
+      .from(heroLetters ? '#heroCv' : '.hero__veil', heroLetters ? { opacity: 0, scale: 1.08, duration: 1.8, ease: 'expo.out' } : { opacity: 0, duration: 1.4, ease: 'expo.out' }, 0)
       .from('.hero__h1, .hero__sub, .hero__ctas, .hero__proof, .hero__top', { y: 30, opacity: 0, duration: 1.1, stagger: .07, ease: 'expo.out' }, .15);
     // la barra superior entra solo con opacidad (nunca con transform: así no puede quedar fuera de pantalla)
     document.body.classList.add('nav-in');
@@ -85,13 +103,20 @@ ScrollTrigger.create({
     const uiOut = smooth(.01, .16, p);
     heroUi.style.opacity = 1 - uiOut; heroUi.style.transform = `translate3d(0,${-uiOut * 60}px,0)`;
     heroUi.style.visibility = uiOut > .99 ? 'hidden' : 'visible';
-    $('#heroCv').style.opacity = 1 - smooth(.9, 1, p);
+    if (heroLetters) $('#heroCv').style.opacity = 1 - smooth(.9, 1, p);
+    else {
+      // el video se acerca un poco y se funde a negro índigo antes de que llegue el rayo
+      heroVid.style.transform = `scale(${1 + p * .06})`;
+      heroVid.style.opacity = 1 - smooth(.72, .98, p);
+      // mientras el video tapa toda la pantalla, el rayo WebGL de fondo no se dibuja (ahorra GPU)
+      S.rayOff = p < .7;
+    }
     // con el video ya a pantalla completa: invitación a verlo entero, con sonido
-    const w = smooth(.6, .68, p) * (1 - smooth(.88, .95, p));
+    const w = heroLetters ? smooth(.6, .68, p) * (1 - smooth(.88, .95, p)) : smooth(.22, .32, p) * (1 - smooth(.6, .7, p));
     heroWatch.style.opacity = w; heroWatch.style.transform = `translate3d(-50%,${(1 - w) * 30}px,0)`; heroWatch.style.visibility = w > .01 ? 'visible' : 'hidden';
     S.beam = 1 - smooth(.04, .4, p) * .84;
   },
-  onToggle: s => heroVT.setActive(s.isActive)
+  onToggle: s => { heroVT.setActive(s.isActive); if (!s.isActive) S.rayOff = false; }
 });
 
 /* ==========================================================================

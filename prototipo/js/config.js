@@ -50,6 +50,8 @@ export const CONFIG = {
      agregar { type: 'video', src: 'media/ximena-01.mp4', poster: '...', fx: .5, fy: .4, z: 1.1 } y se alternan solos. */
   /* true = el video se ve dentro de las letras IRB; false = video a pantalla completa */
   heroLetters: false,
+  /* video del hero a pantalla completa (21 s en loop, sin audio) */
+  heroVideo: { hd: 'media/hero-1080.mp4', sd: 'media/hero-720.mp4' },
   heroScenes: [
     // Video de las letras (VTurb vid-6af96382316ca0a2a4f72883, streaming HLS), siempre en loop y mudo.
     // Mientras carga —o si la red falla— se ve el respaldo local (galaxia) y el video entra en fundido.

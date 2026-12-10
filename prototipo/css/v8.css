@@ -186,21 +186,32 @@ html[data-theme="light"] :is(.first__steps li, .exp__grid article, .enroll__box,
 .btn .btn-inner { color: inherit; }
 
 /* ── El rayo: transición hero → Qué es (js/strike.js) ───────────────────────── */
-.strike { position: relative; height: 300vh; z-index: 1; }
-.strike__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; will-change: transform; }
+.strike { position: relative; height: 200vh; z-index: 1; }
+.strike__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 #strikeCv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.strike__flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 3; background: radial-gradient(circle at 50% 54%, #fff 0, #e6e1ff 18%, #7A6CF0 55%, #2a1f8f 100%); mix-blend-mode: screen; }
-.strike__words { position: absolute; left: var(--pad); right: var(--pad); top: 11vh; z-index: 2; text-align: center; pointer-events: none; color: #f3efe6; }
-.strike__name { display: flex; justify-content: center; flex-wrap: wrap; gap: .18em .32em; font-family: var(--display); font-stretch: 125%; font-weight: 300; font-size: clamp(38px, 7.2vw, 132px); line-height: .95; letter-spacing: -.02em; text-transform: uppercase; }
-.strike__name span { display: inline-block; opacity: 0; will-change: transform, opacity, filter; text-shadow: 0 0 40px rgba(122,108,240,.55), 0 2px 30px rgba(5,4,26,.6); }
-.strike__name b { font-weight: 800; color: #b9b1ff; }
+.strike__flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 3; background: radial-gradient(ellipse 60% 40% at 50% 52%, #fff 0, rgba(200,192,255,.7) 30%, rgba(106,92,240,.25) 65%, transparent 100%); mix-blend-mode: screen; }
+.strike__words { position: absolute; left: var(--pad); right: var(--pad); top: 12vh; z-index: 2; text-align: center; pointer-events: none; color: #f3efe6; display: grid; justify-items: center; }
+.strike__name { display: flex; justify-content: center; flex-wrap: wrap; gap: .1em 1.1em; font-family: var(--display); font-weight: 300; font-size: clamp(15px, 1.35vw, 22px); letter-spacing: .42em; text-transform: uppercase; margin-right: -.42em; }
+.strike__name span { display: inline-block; opacity: 0; will-change: transform, opacity; }
+.strike__name b { font-weight: 600; }
+.strike__name span:nth-child(1) b { color: #a99cff; }
 .strike__name span:nth-child(2) b { color: #FFD141; }
 .strike__name span:nth-child(3) b { color: #F196CE; }
-.strike__line { margin-top: 2.2vh; opacity: 0; text-shadow: 0 2px 24px rgba(5,4,26,.8); font-size: clamp(17px, 1.6vw, 24px); line-height: 1.45; letter-spacing: .01em; }
-.strike__line em { font-family: "Bodoni Moda", serif; }
+.strike__rule { display: block; width: min(320px, 50vw); height: 1px; margin: 3.2vh 0 3vh; transform: scaleX(0); background: linear-gradient(90deg, transparent, #7A6CF0, #E2574E, #FFD141, #8BD336, #3D8BFF, #A35BD9, #F196CE, transparent); }
+.strike__line { opacity: 0; font-family: "Bodoni Moda", serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 44px); line-height: 1.18; letter-spacing: -.01em; text-shadow: 0 2px 30px rgba(5,4,26,.7); }
+.strike__line em { font-style: italic; color: #d9cfff; white-space: nowrap; }
 /* en tema Día la sección sigue siendo de noche: la luz necesita oscuridad */
-html[data-theme="light"] .strike__stage { background: #05041a; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
-@media (max-width: 900px) { .strike { height: 240vh; } .strike__words { top: 13vh; } }
-/* hero sin letras: menos recorrido de scroll antes del rayo */
-body.hero-full .hero { height: 200vh; }
-@media (max-width: 900px) { body.hero-full .hero { height: 180vh; } }
+html[data-theme="light"] .strike__stage { background: #05041a; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+@media (max-width: 900px) { .strike { height: 180vh; } .strike__words { top: 10vh; } .strike__name { letter-spacing: .3em; gap: .1em .8em; } }
+
+/* ── Hero con video nativo a pantalla completa ─────────────────────────────── */
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 30%; background: #05041a url(../media/hero-poster.webp) center 30% / cover no-repeat; will-change: transform, opacity; transform-origin: 50% 40%; }
+.hero__veil { position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(180deg, rgba(5,4,26,.55) 0%, rgba(5,4,26,.08) 26%, rgba(5,4,26,.1) 52%, rgba(5,4,26,.62) 78%, rgba(5,4,26,.9) 100%),
+  radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(5,4,26,.45) 100%); }
+html[data-theme="light"] .hero__veil { background:
+  linear-gradient(180deg, rgba(243,239,230,.6) 0%, rgba(243,239,230,.1) 26%, rgba(243,239,230,.12) 52%, rgba(243,239,230,.7) 78%, rgba(243,239,230,.94) 100%); }
+body.hero-full .hero__stage { background: #05041a; }
+body.hero-full .hero__stage > .hero__ui, body.hero-full .hero__watch, body.hero-full .scroll-cue { z-index: 2; }
+body.hero-full .hero { height: 160vh; }
+@media (max-width: 900px) { body.hero-full .hero { height: 150vh; } .hero__video { object-position: 50% 30%; } }
